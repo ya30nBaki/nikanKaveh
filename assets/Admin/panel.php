@@ -21,6 +21,11 @@ function statusLabel($status) {
 }
 $rows = $result->fetchAll(PDO::FETCH_ASSOC);
 $totalusers = $conn->query("SELECT COUNT(*) FROM users")->fetchColumn();
+session_start();
+if (!isset($_SESSION['user_id'])) {
+    header('Location: ../login.php');
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
