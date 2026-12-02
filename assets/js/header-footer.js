@@ -66,7 +66,7 @@ function buildHeaderUser(name, email, basePath) {
     </ul>
 
     <div class="user-area">
-      <a href="${basePath}student/panel.php" class="user-box" title="پنل دانش‌آموز">
+      <a href="${basePath}profile.php" class="user-box" title="پنل کاربری">
         <span class="avatar">${initial}</span>
         <span class="user-info">
           <span class="user-name">${name || 'کاربر'}</span>
