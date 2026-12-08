@@ -1,208 +1,144 @@
 <?php
+session_start();
 require_once 'config.php';
+
+if (!isset($_SESSION['user_id'])) {
+    header('Location: ../login.php');
+    exit;
+}
+
 $sql = "SELECT s.id, s.name, s.address, s.phone, s.email,
-(SELECT COUNT(*) FROM users u WHERE u.school_id = s.id) AS user_count
-FROM schools s 
-ORDER BY s.id DESC";
+        (SELECT COUNT(*) FROM users u WHERE u.school_id = s.id) AS user_count
+        FROM schools s 
+        ORDER BY s.id DESC";
+
 $schools = $conn->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+$totalSchools = count($schools);
+$totalUsersInSchools = $conn->query("SELECT COUNT(*) FROM users")->fetchColumn();
 ?>
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مدارس</title>
+    <title>مدیریت مدارس | نیکان کاوه</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Tahoma, sans-serif;
-        }
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+        :root { --main: #59343a; --mainlight: #765057; --bg: #f7f6f6; --white: #fff; --border: #eee8e9; --text: #352b2d; --muted: #91878a; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Vazirmatn', Tahoma, sans-serif; background: var(--bg); color: var(--text); font-size: 13px; }
+        
+        .head { height: 70px; background: var(--main); color: white; position: fixed; top: 0; right: 0; left: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 25px; }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .logo { width: 40px; height: 40px; border: 1px solid #ffffff55; border-radius: 9px; display: grid; place-items: center; font-size: 21px; }
+        .brandname { font-weight: 700; font-size: 14px; }
+        .brandname small { display: block; font-size: 10px; color: #e6d9db; font-weight: 400; margin-top: 4px; }
+        .profile { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+        .avatar { width: 38px; height: 38px; background: #ffffff25; border-radius: 50%; display: grid; place-items: center; font-size: 19px; }
+        
+        .sidebar { position: fixed; right: 0; top: 70px; bottom: 0; width: 235px; background: var(--main); padding: 15px 11px; overflow-y: auto; z-index: 90; }
+        .sidetitle { color: #cdbabd; font-size: 10px; padding: 15px 12px 8px; }
+        .link { display: flex; align-items: center; gap: 11px; width: 100%; padding: 11px 12px; color: #f5edef; text-decoration: none; border: 0; background: transparent; border-radius: 8px; font-family: inherit; font-size: 12px; text-align: right; cursor: pointer; transition: .2s; }
+        .link:hover, .link.active { background: var(--mainlight); color: white; }
+        
+        .main { margin-right: 235px; padding: 95px 25px 30px; min-height: 100vh; }
+        .pagehead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 23px; gap: 15px; }
+        .pagehead h1 { font-size: 19px; font-weight: 700; color: var(--main); }
+        .pagehead p { font-size: 11px; color: var(--muted); margin-top: 7px; }
+        
+        .primary { display: inline-block; border: 0; background: var(--main); color: white; border-radius: 7px; padding: 10px 16px; font-family: inherit; font-size: 11px; cursor: pointer; text-decoration: none; }
+        .primary:hover { background: var(--mainlight); }
 
-        body {
-            background: #f4f6f9;
-            color: #333;
-            display: flex;
-            min-height: 100vh;
-        }
-
-        .sidebar {
-            width: 220px;
-            background: #1e293b;
-            padding: 20px 0;
-            flex-shrink: 0;
-        }
-
-        .sidebar h2 {
-            color: #38bdf8;
-            font-size: 16px;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .sidebar ul {
-            list-style: none;
-        }
-
-        .sidebar ul li a {
-            display: block;
-            padding: 12px 20px;
-            text-decoration: none;
-            color: #cbd5e1;
-            font-size: 14px;
-            transition: 0.2s;
-        }
-
-        .sidebar ul li a:hover {
-            background: #334155;
-            color: #fff;
-            border-right: 4px solid #38bdf8;
-        }
-
-        .main {
-            flex: 1;
-            padding: 30px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        h1 {
-            font-size: 22px;
-            margin-bottom: 20px;
-            color: #1e293b;
-        }
-
-        .btn-add {
-            display: inline-block;
-            background: #0284c7;
-            color: #fff;
-            padding: 8px 16px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-size: 14px;
-            margin-bottom: 12px;
-            transition: 0.2s;
-        }
-
-        .btn-add:hover {
-            background: #0369a1;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background: #fff;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-            font-size: 14px;
-        }
-
-        th,
-        td {
-            padding: 12px 14px;
-            text-align: right;
-            border-bottom: 1px solid #eef2f6;
-        }
-
-        th {
-            background: #f8fafc;
-            color: #475569;
-            font-weight: bold;
-        }
-
-        tr:last-child td {
-            border-bottom: none;
-        }
-
-        tr:hover td {
-            background: #f8fafc;
-        }
-
-        .empty {
-            text-align: center;
-            color: #94a3b8;
-            padding: 20px;
-        }
-
-        @media (max-width: 768px) {
-            body {
-                flex-direction: column;
-            }
-
-            .sidebar {
-                width: 100%;
-            }
-
-            .sidebar ul {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            .main {
-                padding: 20px 15px;
-            }
-
-            table {
-                font-size: 12px;
-            }
-
-            th,
-            td {
-                padding: 8px 6px;
-            }
+        .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+        .card { background: white; border: 1px solid var(--border); border-radius: 11px; padding: 17px 10px; text-align: center; }
+        .number { color: var(--main); font-size: 23px; font-weight: 800; }
+        .label { color: var(--muted); font-size: 11px; margin-top: 6px; }
+        
+        .panel { background: white; border: 1px solid var(--border); border-radius: 11px; padding: 18px; margin-bottom: 17px; }
+        .title { color: var(--main); font-weight: 700; font-size: 14px; margin-bottom: 17px; }
+        
+        .tablewrap { width: 100%; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 550px; }
+        th { background: #f8f5f5; color: var(--main); font-weight: 600; font-size: 11px; padding: 13px 12px; text-align: right; white-space: nowrap; }
+        td { border-bottom: 1px solid #f1eded; padding: 13px 12px; font-size: 11px; white-space: nowrap; }
+        tr:last-child td { border-bottom: none; }
+        
+        .status { display: inline-block; padding: 5px 10px; border-radius: 20px; font-size: 10px; background: #eaf3ec; color: #397449; }
+        
+        @media(max-width: 1200px) { .stats { grid-template-columns: 1fr; } }
+        @media(max-width: 700px) { 
+            .sidebar { width: 68px; padding: 12px 5px; } 
+            .sidetitle, .text { display: none; } 
+            .link { justify-content: center; padding: 13px 5px; } 
+            .main { margin-right: 68px; padding: 90px 12px 20px; } 
+            .pagehead { flex-direction: column; align-items: flex-start; }
         }
     </style>
 </head>
-
 <body>
 
-    <div class="sidebar">
-        <h2>پنل مدیریت</h2>
-        <ul>
-            <li><a href="panel.php">داشبورد</a></li>
-            <li><a href="users.php">کاربران</a></li>
-            <li><a href="schools.php">مدارس</a></li>
-            <li><a href="roles.php">نقش‌ها</a></li>
-            <li><a href="#">تنظیمات</a></li>
-            <li><a href="#">خروج</a></li>
-        </ul>
+<header class="head">
+    <div class="brand">
+        <div class="logo">☺</div>
+        <div class="brandname">هنرستان نیکان کاوه بناب<small>سامانه مدیریت</small></div>
+    </div>
+    <div class="profile">
+        <div class="avatar">👤</div>
+        <span><?= htmlspecialchars($_SESSION['user_name'] ?? 'مدیر') ?><br><small>مدیر سیستم</small></span>
+    </div>
+</header>
+
+<aside class="sidebar">
+    <div class="sidetitle">صفحات اصلی</div>
+    <a href="panel.php" class="link"><span class="text">داشبورد</span></a>
+    
+    <div class="sidetitle">مدیریت</div>
+    <a href="users.php" class="link"><span class="text">مدیریت کاربران</span></a>
+    <a href="schools.php" class="link active"><span class="text">مدارس</span></a>
+    <a href="roles.php" class="link"><span class="text">نقش‌ها</span></a>
+    
+    <a href="../logout.php" class="link" style="margin-top: 20px; color: #ffb3b3;"><span class="text">خروج از حساب</span></a>
+</aside>
+
+<main class="main">
+    
+    <div class="pagehead">
+        <div>
+            <h1>مدیریت مدارس</h1>
+            <p>مشاهده و مدیریت مدارس سامانه.</p>
+        </div>
+        <a href="add_school.php" class="primary">+ افزودن مدرسه</a>
     </div>
 
-    <div class="main">
-        <h1>مدارس</h1>
-        <a href="add_school.php" class="btn-add">➕ افزودن مدرسه</a>
-
-        <table>
-            <tr>
-                <th>نام مدرسه</th>
-                <th>آدرس</th>
-                <th>تلفن</th>
-                <th>ایمیل</th>
-                <th>تعداد کاربران</th>
-            </tr>
-            <?php if (count($schools) > 0): ?>
-                <?php $i = 1;
-                foreach ($schools as $s): ?>
-                    <tr>
-                        <td><?= htmlspecialchars($s['name']) ?></td>
-                        <td><?= htmlspecialchars($s['address'] ?? '-') ?></td>
-                        <td><?= htmlspecialchars($s['phone'] ?? '-') ?></td>
-                        <td><?= htmlspecialchars($s['email'] ?? '-') ?></td>
-                        <td><?= $s['user_count'] ?></td>
-                    </tr>
-                <?php endforeach; ?>
-            <?php else: ?>
-                <tr>
-                    <td colspan="6" class="empty">هیچ مدرسه ای ثبت نشده است</td>
-                </tr>
-            <?php endif; ?>
-        </table>
+    <div class="stats">
+        <div class="card"><div class="number"><?= $totalSchools ?></div><div class="label">تعداد کل مدارس</div></div>
+        <div class="card"><div class="number"><?= $totalUsersInSchools ?></div><div class="label">کل کاربران مدارس</div></div>
     </div>
+
+    <div class="panel">
+        <div class="title">فهرست مدارس</div>
+        <div class="tablewrap">
+            <table>
+                <tr><th>#</th><th>نام مدرسه</th><th>آدرس</th><th>تلفن</th><th>ایمیل</th><th>تعداد کاربران</th></tr>
+                <?php if (count($schools) > 0): ?>
+                    <?php $i = 1; foreach ($schools as $s): ?>
+                        <tr>
+                            <td><?= $i++ ?></td>
+                            <td><?= htmlspecialchars($s['name']) ?></td>
+                            <td><?= htmlspecialchars($s['address'] ?? '-') ?></td>
+                            <td><?= htmlspecialchars($s['phone'] ?? '-') ?></td>
+                            <td><?= htmlspecialchars($s['email'] ?? '-') ?></td>
+                            <td><span class="status"><?= $s['user_count'] ?> کاربر</span></td>
+                        </tr>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <tr><td colspan="6" style="text-align:center;">هیچ مدرسه‌ای ثبت نشده است.</td></tr>
+                <?php endif; ?>
+            </table>
+        </div>
+    </div>
+
+</main>
 
 </body>
-
 </html>
