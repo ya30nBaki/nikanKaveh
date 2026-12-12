@@ -27,7 +27,6 @@ function buildHeaderGuest(basePath) {
 
     <div class="header-btns">
       <a href="${basePath}login.php" class="btn-login"><img src="${basePath}assets/img/icons/white/user.svg" class="icon" alt=""> ورود</a>
-      <a href="${basePath}signup.php" class="btn-signup">ثبت‌نام</a>
     </div>
   </div>
 
