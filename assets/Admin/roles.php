@@ -82,14 +82,8 @@ $totalUsersWithRole = $conn->query("SELECT COUNT(*) FROM users WHERE role_id IS 
 <body>
 
 <header class="head">
-    <div class="brand">
-        <div class="logo"><i class="fa-solid fa-graduation-cap"></i></div>
-        <div class="brandname">هنرستان نیکان کاوه بناب<small>سامانه مدیریت آموزشی</small></div>
-    </div>
-    <div class="profile">
-        <div class="avatar"><i class="fa-solid fa-user"></i></div>
-        <span><?= htmlspecialchars($_SESSION['user_name'] ?? 'مدیر') ?><br><small>مدیر کل</small></span>
-    </div>
+    <div class="brand"><div class="logo"><i class="fa-solid fa-graduation-cap"></i></div><div class="brandname">هنرستان نیکان کاوه بناب<small>سامانه مدیریت آموزشی</small></div></div>
+    <div class="profile"><div class="avatar"><i class="fa-solid fa-user"></i></div><span><?= htmlspecialchars($_SESSION['user_name'] ?? 'مدیر') ?><br><small>مدیر کل</small></span></div>
 </header>
 
 <aside class="sidebar">
@@ -98,7 +92,7 @@ $totalUsersWithRole = $conn->query("SELECT COUNT(*) FROM users WHERE role_id IS 
     <div class="divider"></div>
     <div class="sidetitle">کاربران و امنیت</div>
     <a href="users.php" class="link"><i class="fa-solid fa-users"></i><span class="text">مدیریت کاربران</span></a>
-    <a href="roles.php" class="link active"><i class="fa-solid fa-user-shield"></i><span class="text">نقش‌ها و دسترسی‌ها</span></a>
+    <a href="roles.php" class="link active"><i class="fa-solid fa-user-shield"></i><span class="text">نقش‌ها</span></a>
     <div class="divider"></div>
     <div class="sidetitle">مدیریت آموزشی</div>
     <details class="group">
@@ -129,8 +123,15 @@ $totalUsersWithRole = $conn->query("SELECT COUNT(*) FROM users WHERE role_id IS 
         <a href="add_role.php" class="primary"><i class="fa-solid fa-plus"></i> افزودن نقش</a>
     </div>
 
-    <?php if ($msg === 'deleted'): ?><div class="msg msg-success">نقش با موفقیت حذف شد.</div><?php endif; ?>
-    <?php if ($err === 'notfound'): ?><div class="msg msg-error">نقش یافت نشد.</div><?php endif; ?>
+    <?php if ($msg === 'deleted'): ?>
+        <div class="msg msg-success">نقش با موفقیت حذف شد.</div>
+    <?php elseif ($err === 'notfound'): ?>
+        <div class="msg msg-error">نقش مورد نظر یافت نشد.</div>
+    <?php elseif ($err === 'inuse'): ?>
+        <div class="msg msg-error">این نقش به کاربر تخصیص داده شده و قابل حذف نیست. ابتدا کاربران این نقش را تغییر دهید یا حذف کنید.</div>
+    <?php elseif ($err === 'db'): ?>
+        <div class="msg msg-error">خطا در حذف نقش. لطفاً با مدیر سیستم تماس بگیرید.</div>
+    <?php endif; ?>
 
     <div class="stats">
         <div class="card"><div class="number"><?= $totalRoles ?></div><div class="label">تعداد کل نقش‌ها</div></div>
