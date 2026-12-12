@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پنل مدیریت هنرستان نیکان</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<input type="checkbox" id="menu-btn">
+
+<header class="head">
+
+    <div class="brand">
+        <div class="logo"></div>
+
+        <div class="brandname">
+            هنرستان نیکان کاوه بناب
+            <small>سامانه مدیریت آموزشی</small>
+        </div>
+    </div>
+
+    <div class="profile">
+        <div class="avatar"></div>
+        <span>
+            مدیر سیستم
+            <br>
+            <small>مدیر کل</small>
+        </span>
+    </div>
+ 
+
+</header>
+
+<aside class="sidebar">
+
+    <div class="sidetitle">صفحات اصلی</div>
+
+    <button class="link active" data-page="dashboard">
+        <i class="fa-solid fa-house"></i>
+        <span class="text">داشبورد</span>
+    </button>
+
+    <div class="divider"></div>
+
+    <div class="sidetitle">کاربران و امنیت</div>
+
+    <button class="link" data-page="users">
+        <i class="fa-solid fa-users"></i>
+        <span class="text">مدیریت کاربران</span>
+    </button>
+
+    <button class="link" data-page="roles">
+        <i class="fa-solid fa-user-shield"></i>
+        <span class="text">نقش‌ها و دسترسی‌ها</span>
+    </button>
+
+    <div class="divider"></div>
+
+    <div class="sidetitle">مدیریت آموزشی</div>
+
+    <details class="group">
+        <summary>
+            <i class="fa-solid fa-graduation-cap"></i>
+            مدیریت آموزشی
+        </summary>
+
+        <div class="submenu">
+            <button class="link" data-page="students">
+                <i class="fa-solid fa-user-graduate"></i> دانش‌آموزان
+            </button>
+            <button class="link" data-page="teachers">
+                <i class="fa-solid fa-chalkboard-user"></i> معلمان
+            </button>
+            <button class="link" data-page="classes">
+                <i class="fa-solid fa-school"></i> کلاس‌ها
+            </button>
+            <button class="link" data-page="subjects">
+                <i class="fa-solid fa-book"></i> دروس
+            </button>
+            <button class="link" data-page="grades">
+                <i class="fa-solid fa-star"></i> نمرات
+            </button>
+            <button class="link" data-page="years">
+                <i class="fa-solid fa-calendar-days"></i> سال تحصیلی
+            </button>
+        </div>
+    </details>
+
+    <div class="divider"></div>
+
+    <div class="sidetitle">محتوا و فعالیت‌ها</div>
+
+    <button class="link" data-page="news">
+        <i class="fa-solid fa-bullhorn"></i>
+        <span class="text">اخبار و اطلاعیه‌ها</span>
+    </button>
+
+    <button class="link" data-page="projects">
+        <i class="fa-solid fa-diagram-project"></i>
+        <span class="text">پروژه‌ها و دستاوردها</span>
+    </button>
+
+    <button class="link" data-page="articles">
+        <i class="fa-solid fa-newspaper"></i>
+        <span class="text">مقالات</span>
+    </button>
+
+    <button class="link" data-page="files">
+        <i class="fa-solid fa-folder-open"></i>
+        <span class="text">مدیریت فایل‌ها</span>
+    </button>
+
+    <div class="divider"></div>
+
+    <button class="link" data-page="settings">
+        <i class="fa-solid fa-gear"></i>
+        <span class="text">تنظیمات سامانه</span>
+    </button>
+
+    <a href="logout.php" class="link">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span class="text">خروج از حساب</span>
+    </a>
+
+</aside>
+
+<main class="main">
+
+    <section class="page active" id="dashboard">
+
+        <div class="pagehead">
+            <div>
+                <h1>سلام مدیر</h1>
+                <p>به پنل مدیریت هنرستان نیکان خوش آمدید.</p>
+            </div>
+            <div>
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>سال تحصیلی 1405 - 1406</span>
+            </div>
+        </div>
+
+        <div class="stats">
+
+            <div class="card">
+                <div class="number">۲۸</div>
+                <i class="fa-solid fa-chalkboard-user"></i>
+                <div class="label">معلمان</div>
+            </div>
+
+            <div class="card">
+                <div class="number">۱۲۵۰</div>
+                <i class="fa-solid fa-user-graduate"></i>
+                <div class="label">دانش‌آموزان</div>
+            </div>
+
+            <div class="card">
+                <div class="number">۴۸</div>
+                <i class="fa-solid fa-school"></i>
+                <div class="label">کلاس‌ها</div>
+            </div>
+
+            <div class="card">
+                <div class="number">۲۵</div>
+                <i class="fa-solid fa-bullhorn"></i>
+                <div class="label">اخبار و اطلاعیه‌ها</div>
+            </div>
+
+            <div class="card">
+                <div class="number">۱۸</div>
+                <i class="fa-solid fa-folder"></i>
+                <div class="label">پروژه‌ها</div>
+            </div>
+
+            <div class="card">
+                <div class="number">۷</div>
+                <i class="fa-solid fa-trophy"></i>
+                <div class="label">دستاوردها</div>
+            </div>
+
+        </div>
+
+        <div class="grid">
+
+            <div class="panel">
+                <div class="title">
+                    <i class="fa-solid fa-bolt"></i>
+                    دسترسی سریع
+                </div>
+
+                <div class="quickgrid">
+                    <button class="quick" data-page="users">
+                        <i class="fa-solid fa-users"></i>
+                        مدیریت کاربران
+                    </button>
+
+                    <button class="quick" data-page="students">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        مدیریت دانش‌آموزان
+                    </button>
+
+                    <button class="quick" data-page="teachers">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        مدیریت معلمان
+                    </button>
+
+                    <button class="quick" data-page="news">
+                        <i class="fa-solid fa-bullhorn"></i>
+                        ثبت خبر جدید
+                    </button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="title">
+                    <i class="fa-solid fa-diagram-project"></i>
+                    وضعیت پروژه‌ها
+                </div>
+
+                <div class="row">
+                    <span><i class="fa-solid fa-folder"></i> کل پروژه‌ها</span>
+                    <strong>۱۸</strong>
+                </div>
+
+                <div class="row">
+                    <span><i class="fa-solid fa-circle-check"></i> منتشر شده</span>
+                    <strong>۹</strong>
+                </div>
+
+                <div class="row">
+                    <span><i class="fa-solid fa-clock"></i> در انتظار تأیید</span>
+                    <strong>۷</strong>
+                </div>
+
+                <div class="row">
+                    <span><i class="fa-solid fa-circle-xmark"></i> رد شده</span>
+                    <strong>۲</strong>
+                </div>
+            </div>
+
+             <div class="panel">
+              <div class="title"> <i class="fa-solid fa-chart-simple"></i>آمار کلی سامانه</div>
+
+                       <div class="row"><span><i class="fa-solid fa-users"></i> تعداد کاربران</span>
+                        <strong>۱۲۵۳</strong></div>
+                  <div class="row"><span><i class="fa-solid fa-chalkboard-user"></i> تعداد معلمان</span>
+                    <strong>۲۸</strong></div>
+              <div class="row"><span><i class="fa-solid fa-user-graduate"></i> تعداد دانش‌آموزان</span>
+                <strong>۱۲۵۰</strong></div>
+                 </div>
+
+        </div>
+
+        <div class="grid">
+
+            <div class="panel">
+                <div class="title">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    آخرین فعالیت‌ها
+                </div>
+
+                <div class="row">
+                    <span>
+                        <i class="fa-solid fa-star"></i>
+                        ثبت نمره توسط معلم احمدی
+                    </span>
+                    <span>۱۲:۳۰</span>
+                </div>
+
+                <div class="row">
+                    <span>
+                        <i class="fa-solid fa-circle-check"></i>
+                        تأیید پروژه توسط مدیر
+                    </span>
+                    <span>۱۱:۴۵</span>
+                </div>
+
+                <div class="row">
+                    <span>
+                        <i class="fa-solid fa-bullhorn"></i>
+                        ایجاد خبر جدید
+                    </span>
+                    <span>۱۰:۲۰</span>
+                </div>
+
+                <div class="row">
+                    <span>
+                        <i class="fa-solid fa-user-plus"></i>
+                        ورود کاربر جدید
+                    </span>
+                    <span>۰۹:۱۵</span>
+                </div>
+            </div>
+
+                   <div class="panel">
+                      <div class="title"> <i class="fa-solid fa-bullhorn"></i> اطلاعیه‌های مهم</div>
+                 <div class="row"><i class="fa-solid fa-file-circle-check"></i> آغاز امتحانات نوبت اول</div>
+              <div class="row"><i class="fa-solid fa-people-group"></i> برگزاری جلسه اولیا</div>
+             </div>
+
+    </section>
+
+    <section class="page" id="users">
+
+        <div class="pagehead">
+            <div>
+                <h1><i class="fa-solid fa-users"></i> مدیریت کاربران</h1>
+                <p>مشاهده و مدیریت حساب‌های کاربری سامانه.</p>
+            </div>
+            <button class="primary">
+                <i class="fa-solid fa-user-plus"></i> افزودن کاربر
+            </button>
+        </div>
+
+        <div class="stats">
+            <div class="card">
+                <div class="label">کل کاربران</div>
+                <div class="number">۱۲۵۳</div>
+            </div>
+            <div class="card">
+                <div class="label">کاربران فعال</div>
+                <div class="number">۱۲۴۰</div>
+            </div>
+            <div class="card">
+                <div class="label">کاربران غیرفعال</div>
+                <div class="number">۱۳</div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="title">فهرست کاربران</div>
+
+            <div class="tools">
+                <input class="search" type="text" placeholder="جست‌وجوی کاربر...">
+            </div>
+
+            <div class="tablewrap">
+                <table>
+                    <tr>
+                        <th>ردیف</th>
+                        <th>نام و نام خانوادگی</th>
+                        <th>نام کاربری</th>
+                        <th>نقش</th>
+                        <th>وضعیت</th>
+                        <th>عملیات</th>
+                    </tr>
+
+                    <tr>
+                        <td>۱</td>
+                        <td>علی رضایی</td>
+                        <td>admin</td>
+                        <td>مدیر</td>
+                        <td><span class="status">فعال</span></td>
+                        <td><button class="small">ویرایش</button></td>
+                    </tr>
+
+                    <tr>
+                        <td>۲</td>
+                        <td>محمد احمدی</td>
+                        <td>teacher01</td>
+                        <td>معلم</td>
+                        <td><span class="status">فعال</span></td>
+                        <td><button class="small">ویرایش</button></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="page" id="roles">
+
+        <div class="pagehead">
+            <div>
+                <h1><i class="fa-solid fa-user-shield"></i> مدیریت نقش‌ها و دسترسی‌ها</h1>
+                <p>تعریف نقش‌ها و مشخص کردن دسترسی کاربران.</p>
+            </div>
+            <button class="primary">
+                <i class="fa-solid fa-user-shield"></i> افزودن نقش
+            </button>
+        </div>
+
+        <div class="panel">
+            <div class="title">فهرست نقش‌ها</div>
+
+            <table>
+                <tr>
+                    <th>نام نقش</th>
+                    <th>توضیحات</th>
+                    <th>وضعیت</th>
+                    <th>عملیات</th>
+                </tr>
+
+                <tr>
+                    <td>مدیر کل</td>
+                    <td>مدیریت تمام بخش‌های سامانه</td>
+                    <td><span class="status">فعال</span></td>
+                    <td><button class="small">ویرایش</button></td>
+                </tr>
+
+                <tr>
+                    <td>معلم</td>
+                    <td>دسترسی به امکانات آموزشی</td>
+                    <td><span class="status">فعال</span></td>
+                    <td><button class="small">ویرایش</button></td>
+                </tr>
+
+                <tr>
+                    <td>دانش‌آموز</td>
+                    <td>مشاهده اطلاعات تحصیلی</td>
+                    <td><span class="status">فعال</span></td>
+                    <td><button class="small">ویرایش</button></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="panel">
+            <div class="title">مجوزهای سامانه</div>
+            <div class="row">مشاهده اطلاعات</div>
+            <div class="row">ثبت اطلاعات</div>
+            <div class="row">ویرایش اطلاعات</div>
+            <div class="row">حذف اطلاعات</div>
+            <div class="row">مدیریت کاربران</div>
+        </div>
+
+    </section>
+
+    <section class="page" id="students">
+
+        <div class="pagehead">
+            <div>
+                <h1><i class="fa-solid fa-user-graduate"></i> مدیریت دانش‌آموزان</h1>
+                <p>اطلاعات فردی و تحصیلی دانش‌آموزان.</p>
+            </div>
+            <button class="primary">
+                <i class="fa-solid fa-user-graduate"></i> ثبت دانش‌آموز
+            </button>
+        </div>
+
+        <div class="panel">
+            <div class="title">فهرست دانش‌آموزان</div>
+
+            <input class="search" placeholder="جست‌وجوی دانش‌آموز...">
+
+            <div class="tablewrap">
+                <table>
+                    <tr>
+                        <th>کد دانش‌آموزی</th>
+                        <th>نام دانش‌آموز</th>
+                        <th>پایه</th>
+                        <th>رشته</th>
+                        <th>وضعیت</th>
+                        <th>عملیات</th>
+                    </tr>
+
+                    <tr>
+                        <td>140301</td>
+                        <td>علی رضایی</td>
+                        <td>دهم</td>
+                        <td>کامپیوتر</td>
+                        <td><span class="status">فعال</span></td>
+                        <td><button class="small">مشاهده</button></td>
+                    </tr>
+
+                    <tr>
+                        <td>140302</td>
+                        <td>امیر احمدی</td>
+                        <td>یازدهم</td>
+                        <td>برق</td>
+                        <td><span class="status">فعال</span></td>
+                        <td><button class="small">مشاهده</button></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="page" id="teachers">
+
+        <div class="pagehead">
+            <div>
+                <h1><i class="fa-solid fa-chalkboard-user"></i> مدیریت معلمان</h1>
+                <p>اطلاعات معلمان، تخصص‌ها و سوابق کاری.</p>
+            </div>
+            <button class="primary">
+                <i class="fa-solid fa-chalkboard-user"></i> افزودن معلم
+            </button>
+        </div>
+
+        <div class="panel">
+            <div class="title">فهرست معلمان</div>
+
+            <table>
+                <tr>
+                    <th>کد پرسنلی</th>
+                    <th>نام معلم</th>
+                    <th>تخصص</th>
+                    <th>شماره تماس</th>
+                    <th>وضعیت</th>
+                </tr>
+                <tr>
+                    <td>1001</td>
+                    <td>محمد احمدی</td>
+                    <td>کامپیوتر</td>
+                    <td>09120000000</td>
+                    <td><span class="status">فعال</span></td>
+                </tr>
+            </table>
+        </div>
+
+    </section>
+
+    <section class="page" id="classes">
+
+        <div class="pagehead">
+            <div>
+                <h1><i class="fa-solid fa-school"></i> مدیریت کلاس‌ها</h1>
+                <p>اطلاعات کلاس‌ها و پایه‌های تحصیلی.</p>
+            </div>
+            <button class="primary">
+                <i class="fa-solid fa-school"></i> افزودن کلاس
+            </button>
+        </div>
+
+        <div class="panel">
+            <div class="title">فهرست کلاس‌ها</div>
+
+            <table>
+                <tr>
+                    <th>نام کلاس</th>
+                    <th>پایه</th>
+                    <th>رشته</th>
+                    <th>سال تحصیلی</th>
+                </tr>
+                <tr>
+                    <td>دهم کامپیوتر</td>
+                    <td>دهم</td>
+                    <td>کامپیوتر</td>
+                    <td>۱۴۰۴-۱۴۰۵</td>
+                </tr>
+            </table>
+        </div>
+
+    </section>
+
+    <section class="page" id="subjects">
+
+        <div class="pagehead">
+            <div>
+                <h1><i class="fa-solid fa-book-open"></i> مدیریت دروس</h1>
+                <p>اطلاعات درس‌ها و پایه‌های مربوطه.</p>
+            </div>
+            <button class="primary">
+                <i class="fa-solid fa-book"></i> افزودن درس
+            </button>
+        </div>
+
+        <div class="panel">
+            <div class="title">فهرست دروس</div>
+
+            <table>
+                <tr>
+                    <th>نام درس</th>
+                    <th>پایه</th>
+                    <th>رشته</th>
+                    <th>تعداد واحد</th>
+                </tr>
+                <tr>
+                    <td>برنامه‌نویسی</td>
+                    <td>دهم</td>
+                    <td>کامپیوتر</td>
+                    <td>۳</td>
+                </tr>
+            </table>
+        </div>
+
+    </section>
+
+    <section class="page" id="grades">
+
+        <div class="pagehead">
+            <div>
+                <h1><i class="fa-solid fa-star"></i> مدیریت نمرات</h1>
+                <p>مشاهده نمرات و وضعیت تحصیلی دانش‌آموزان.</p>
+            </div>
+            <button class="primary">
+                <i class="fa-solid fa-plus"></i> ثبت نمره
+            </button>
+        </div>
+
+        <div class="panel">
+            <div class="title">فهرست نمرات</div>
+
+            <table>
+                <tr>
+                    <th>دانش‌آموز</th>
+                    <th>درس</th>
+                    <th>پایه</th>
+                    <th>نمره</th>
+                    <th>نوبت</th>
+                </tr>
+                <tr>
+                    <td>علی رضایی</td>
+                    <td>برنامه‌نویسی</td>
+                    <td>دهم</td>
+                    <td>۱۸</td>
+                    <td>اول</td>
+                </tr>
+            </table>
+        </div>
+
+    </section>
+
+    <section class="page" id="years">
+
+        <div class="pagehead">
+            <div>
+                <h1><i class="fa-solid fa-calendar-days"></i> مدیریت سال تحصیلی</h1>
+                <p>تعریف و انتخاب سال تحصیلی فعال.</p>
+            </div>
+            <button class="primary">
+                <i class="fa-solid fa-calendar-plus"></i> سال تحصیلی جدید
+            </button>
+        </div>
+
+        <div class="panel">
+            <div class="title">فهرست سال‌های تحصیلی</div>
+
+            <table>
+                <tr>
+                    <th>سال تحصیلی</th>
+                    <th>وضعیت</th>
+                </tr>
+                <tr>
+                    <td>۱۴۰۴-۱۴۰۵</td>
+                    <td><span class="status">فعال</span></td>
+                </tr>
+                <tr>
+                    <td>۱۴۰۳-۱۴۰۴</td>
+                    <td><span class="status off">غیرفعال</span></td>
+                </tr>
+            </table>
+        </div>
+
+    </section>
+
+    <section class="page" id="news">
+
+        <div class="pagehead">
+            <div>
+                <h1><i class="fa-solid fa-bullhorn"></i> مدیریت اخبار و اطلاعیه‌ها</h1>
+                <p>ثبت و مدیریت محتوای هنرستان.</p>
+            </div>
+            <button class="primary">
+                <i class="fa-solid fa-bullhorn"></i> ثبت خبر جدید
+            </button>
+        </div>
+
+        <div class="panel">
+            <div class="title">فهرست اخبار و اطلاعیه‌ها</div>
+
+            <table>
+                <tr>
+                    <th>عنوان</th>
+                    <th>نوع محتوا</th>
+                    <th>تاریخ</th>
+                    <th>وضعیت</th>
+                </tr>
+                <tr>
+                    <td>آغاز امتحانات نوبت اول</td>
+                    <td>اطلاعیه</td>
+                    <td>۱۴۰۴/۰۹/۲۰</td>
+                    <td><span class="status">منتشر شده</span></td>
+                </tr>
+            </table>
+        </div>
+
+    </section>
+
+    <section class="page" id="projects">
+
+        <div class="pagehead">
+            <div>
+                <h1><i class="fa-solid fa-diagram-project"></i> مدیریت پروژه‌ها و دستاوردها</h1>
+                <p>بررسی پروژه‌های ثبت‌شده.</p>
+            </div>
+            <button class="primary">
+                <i class="fa-solid fa-diagram-project"></i> افزودن پروژه
+            </button>
+        </div>
+
+        <div class="panel">
+            <div class="title">فهرست پروژه‌ها</div>
+
+            <table>
+                <tr>
+                    <th>عنوان پروژه</th>
+                    <th>ثبت‌کننده</th>
+                    <th>تاریخ</th>
+                    <th>وضعیت</th>
+                </tr>
+                <tr>
+                    <td>طراحی وب‌سایت</td>
+                    <td>علی رضایی</td>
+                    <td>۱۴۰۴/۰۹/۲۰</td>
+                    <td><span class="status">منتشر شده</span></td>
+                </tr>
+                <tr>
+                    <td>ربات هوشمند</td>
+                    <td>امیر احمدی</td>
+                    <td>۱۴۰۴/۰۹/۲۲</td>
+                    <td><span class="status waiting">در انتظار تأیید</span></td>
+                </tr>
+            </table>
+        </div>
+
+    </section>
+
+    <section class="page" id="articles">
+
+        <div class="pagehead">
+            <div>
+                <h1><i class="fa-solid fa-newspaper"></i> مدیریت مقالات</h1>
+                <p>مدیریت مقالات و نوشته‌های سامانه.</p>
+            </div>
+            <button class="primary">
+                <i class="fa-solid fa-file-circle-plus"></i> ثبت مقاله
+            </button>
+        </div>
+
+        <div class="panel">
+            <div class="title">فهرست مقالات</div>
+
+            <table>
+                <tr>
+                    <th>عنوان مقاله</th>
+                    <th>نویسنده</th>
+                    <th>دسته‌بندی</th>
+                    <th>وضعیت</th>
+                </tr>
+                <tr>
+                    <td>آموزش برنامه‌نویسی</td>
+                    <td>محمد احمدی</td>
+                    <td>آموزشی</td>
+                    <td><span class="status">منتشر شده</span></td>
+                </tr>
+            </table>
+        </div>
+
+    </section>
+
+    <section class="page" id="files">
+
+        <div class="pagehead">
+            <div>
+                <h1><i class="fa-solid fa-folder-open"></i> مدیریت فایل‌ها</h1>
+                <p>مشاهده فایل‌های بارگذاری‌شده.</p>
+            </div>
+            <button class="primary">
+                <i class="fa-solid fa-cloud-arrow-up"></i> بارگذاری فایل
+            </button>
+        </div>
+
+        <div class="panel">
+            <div class="title">فهرست فایل‌ها</div>
+
+            <table>
+                <tr>
+                    <th>نام فایل</th>
+                    <th>نوع فایل</th>
+                    <th>بارگذاری‌کننده</th>
+                    <th>تاریخ</th>
+                </tr>
+                <tr>
+                    <td>جزوه ریاضی.pdf</td>
+                    <td>PDF</td>
+                    <td>محمد احمدی</td>
+                    <td>۱۴۰۴/۰۹/۲۰</td>
+                </tr>
+            </table>
+        </div>
+
+    </section>
+
+    <section class="page" id="settings">
+
+        <div class="pagehead">
+            <div>
+                <h1><i class="fa-solid fa-gear"></i> تنظیمات سامانه</h1>
+                <p>مدیریت اطلاعات هنرستان.</p>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="title">اطلاعات هنرستان</div>
+
+            <div class="formgrid">
+
+                <div class="field">
+                    <label>نام هنرستان</label>
+                    <input type="text" value="هنرستان نیکان کاوه بناب">
+                </div>
+
+                <div class="field">
+                    <label>نام مدیر</label>
+                    <input type="text" placeholder="نام مدیر">
+                </div>
+
+                <div class="field">
+                    <label>سال تحصیلی فعال</label>
+                    <input type="text" value="۱۴۰۴-۱۴۰۵">
+                </div>
+
+                <div class="field">
+                    <label>شماره تماس</label>
+                    <input type="text" placeholder="شماره تماس">
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+let buttons = document.querySelectorAll('.link');
+let pages = document.querySelectorAll('.page');
+
+buttons.forEach(function(button) {
+
+    button.addEventListener('click', function() {
+
+        let pageid = this.getAttribute('data-page');
+
+        pages.forEach(function(page) {
+            page.classList.remove('active');
+        });
+
+        buttons.forEach(function(btn) {
+            btn.classList.remove('active');
+        });
+
+        document.getElementById(pageid).classList.add('active');
+
+        this.classList.add('active');
+
+    });
+
+});
+
+let quick = document.querySelectorAll('.quick');
+
+quick.forEach(function(button) {
+
+    button.addEventListener('click', function() {
+
+        let pageid = this.getAttribute('data-page');
+
+        pages.forEach(function(page) {
+            page.classList.remove('active');
+        });
+
+        buttons.forEach(function(btn) {
+            btn.classList.remove('active');
+        });
+
+        document.getElementById(pageid).classList.add('active');
+
+        let menu = document.querySelector(
+            '.link[data-page="' + pageid + '"]'
+        );
+
+        if (menu) {
+            menu.classList.add('active');
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>
