@@ -10,55 +10,57 @@ $school_id = $conn->query("SELECT id FROM schools LIMIT 1")->fetchColumn();
 $role_id = $conn->query("SELECT id FROM roles WHERE name = 'دانش‌آموز' LIMIT 1")->fetchColumn();
 
 if (!$school_id || !$role_id) {
-    die("خطا: ابتدا در پنل مدیریت، حداقل یک مدرسه و نقش 'دانش‌آموز' ایجاد کنید.");
+  die("خطا: ابتدا در پنل مدیریت، حداقل یک مدرسه و نقش 'دانش‌آموز' ایجاد کنید.");
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $name = trim($_POST['name'] ?? '');
-    $email = trim($_POST['email'] ?? '');
-    $phone = trim($_POST['phone'] ?? '');
-    $password = $_POST['password'] ?? '';
-    $password_confirm = $_POST['password_confirm'] ?? '';
+  $name = trim($_POST['name'] ?? '');
+  $email = trim($_POST['email'] ?? '');
+  $phone = trim($_POST['phone'] ?? '');
+  $password = $_POST['password'] ?? '';
+  $password_confirm = $_POST['password_confirm'] ?? '';
 
-    if ($name === '' || $email === '' || $password === '') {
-        $error = 'نام، ایمیل و رمز عبور اجباری هستند.';
-    } elseif ($password !== $password_confirm) {
-        $error = 'رمز عبور و تکرار آن یکسان نیستند.';
+  if ($name === '' || $email === '' || $password === '') {
+    $error = 'نام، ایمیل و رمز عبور اجباری هستند.';
+  } elseif ($password !== $password_confirm) {
+    $error = 'رمز عبور و تکرار آن یکسان نیستند.';
+  } else {
+    $stmt = $conn->prepare("SELECT id FROM users WHERE email = :email");
+    $stmt->execute([':email' => $email]);
+    if ($stmt->fetch()) {
+      $error = 'این ایمیل قبلاً ثبت شده است.';
     } else {
-        $stmt = $conn->prepare("SELECT id FROM users WHERE email = :email");
-        $stmt->execute([':email' => $email]);
-        if ($stmt->fetch()) {
-            $error = 'این ایمیل قبلاً ثبت شده است.';
-        } else {
-            $hashed = password_hash($password, PASSWORD_DEFAULT);
-            $sql = "INSERT INTO users (school_id, role_id, name, email, phone, password, status) 
+      $hashed = password_hash($password, PASSWORD_DEFAULT);
+      $sql = "INSERT INTO users (school_id, role_id, name, email, phone, password, status) 
                     VALUES (:school_id, :role_id, :name, :email, :phone, :password, 'active')";
-            $stmt = $conn->prepare($sql);
-            try {
-                $stmt->execute([
-                    ':school_id' => $school_id,
-                    ':role_id' => $role_id,
-                    ':name' => $name,
-                    ':email' => $email,
-                    ':phone' => $phone ?: null,
-                    ':password' => $hashed,
-                ]);
-                $message = 'ثبت‌نام با موفقیت انجام شد. حالا می‌توانید وارد شوید.';
-            } catch (PDOException $e) {
-                $error = 'خطا در ثبت‌نام: ' . $e->getMessage();
-            }
-        }
+      $stmt = $conn->prepare($sql);
+      try {
+        $stmt->execute([
+          ':school_id' => $school_id,
+          ':role_id' => $role_id,
+          ':name' => $name,
+          ':email' => $email,
+          ':phone' => $phone ?: null,
+          ':password' => $hashed,
+        ]);
+        $message = 'ثبت‌نام با موفقیت انجام شد. حالا می‌توانید وارد شوید.';
+      } catch (PDOException $e) {
+        $error = 'خطا در ثبت‌نام: ' . $e->getMessage();
+      }
     }
+  }
 }
 ?>
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ثبت‌نام | هنرستان نیکان کاوه بناب</title>
   <link rel="stylesheet" href="./assets/css/style.css">
 </head>
+
 <body>
   <div class="page">
     <div id="header"></div>
@@ -134,4 +136,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   <script src="./assets/js/header-footer.js"></script>
 </body>
+
 </html>

@@ -6,43 +6,45 @@ $error = '';
 $email_val = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = trim($_POST['email'] ?? '');
-    $password = $_POST['password'] ?? '';
-    $email_val = $email;
+  $email = trim($_POST['email'] ?? '');
+  $password = $_POST['password'] ?? '';
+  $email_val = $email;
 
-    if ($email === '' || $password === '') {
-        $error = 'ایمیل و رمز عبور را وارد کنید.';
+  if ($email === '' || $password === '') {
+    $error = 'ایمیل و رمز عبور را وارد کنید.';
+  } else {
+    $stmt = $conn->prepare("SELECT id, name, email, password, status FROM users WHERE email = :email LIMIT 1");
+    $stmt->execute([':email' => $email]);
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($user && password_verify($password, $user['password'])) {
+      if ($user['status'] === 'active') {
+        session_regenerate_id(true);
+        $_SESSION['user_id']    = $user['id'];
+        $_SESSION['user_name']  = $user['name'];
+        $_SESSION['user_email'] = $user['email'];
+
+        header('Location: index.html');
+        exit;
+      } else {
+        $error = 'حساب کاربری شما فعال نیست. با پشتیبانی تماس بگیرید.';
+      }
     } else {
-        $stmt = $conn->prepare("SELECT id, name, email, password, status FROM users WHERE email = :email LIMIT 1");
-        $stmt->execute([':email' => $email]);
-        $user = $stmt->fetch(PDO::FETCH_ASSOC);
-
-        if ($user && password_verify($password, $user['password'])) {
-            if ($user['status'] === 'active') {
-                session_regenerate_id(true);
-                $_SESSION['user_id']    = $user['id'];
-                $_SESSION['user_name']  = $user['name'];
-                $_SESSION['user_email'] = $user['email'];
-
-                header('Location: index.html');
-                exit;
-            } else {
-                $error = 'حساب کاربری شما فعال نیست. با پشتیبانی تماس بگیرید.';
-            }
-        } else {
-            $error = 'ایمیل یا رمز عبور اشتباه است.';
-        }
+      $error = 'ایمیل یا رمز عبور اشتباه است.';
     }
+  }
 }
 ?>
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ورود به سامانه | هنرستان نیکان کاوه بناب</title>
   <link rel="stylesheet" href="./assets/css/style.css">
 </head>
+
 <body>
   <div class="page">
     <div id="header"></div>
@@ -107,4 +109,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   <script src="./assets/js/header-footer.js"></script>
 </body>
+
 </html>
