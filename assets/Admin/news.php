@@ -1,8 +1,5 @@
 <?php
-session_start();
-require_once 'config.php';
-
-if (!isset($_SESSION['user_id'])) { header('Location: ../login.php'); exit; }
+require_once 'auth.php';
 
 $msg = $_GET['msg'] ?? '';
 $err = $_GET['err'] ?? '';
@@ -18,7 +15,7 @@ $totalNews = count($news);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مدیریت اخبار و اطلاعیه‌ها | هنرستان نیکان کاوه</title>
+    <title>Ù…Ø¯ÛŒØ±ÛŒØª Ø§Ø®Ø¨Ø§Ø± Ùˆ Ø§Ø·Ù„Ø§Ø¹ÛŒÙ‡â€ŒÙ‡Ø§ | Ù‡Ù†Ø±Ø³ØªØ§Ù† Ù†ÛŒÚ©Ø§Ù† Ú©Ø§ÙˆÙ‡</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
@@ -39,7 +36,7 @@ $totalNews = count($news);
         .group { margin-bottom: 4px; }
         .group summary { list-style: none; }
         .group summary::-webkit-details-marker { display: none; }
-        .group summary::after { content: "‹"; margin-right: auto; font-size: 17px; }
+        .group summary::after { content: "â€¹"; margin-right: auto; font-size: 17px; }
         .group[open] summary::after { transform: rotate(-90deg); }
         .submenu { padding-right: 17px; margin: 3px 0 7px; }
         .submenu .link { font-size: 11px; padding: 9px 12px; color: #e4d6d8; border-right: 2px solid #a78389; border-radius: 0 5px 5px 0; }
@@ -83,59 +80,59 @@ $totalNews = count($news);
 <body>
 
 <header class="head">
-    <div class="brand"><div class="logo"><i class="fa-solid fa-graduation-cap"></i></div><div class="brandname">هنرستان نیکان کاوه بناب<small>سامانه مدیریت آموزشی</small></div></div>
-    <div class="profile"><div class="avatar"><i class="fa-solid fa-user"></i></div><span><?= htmlspecialchars($_SESSION['user_name'] ?? 'مدیر') ?><br><small>مدیر کل</small></span></div>
+    <div class="brand"><div class="logo"><i class="fa-solid fa-graduation-cap"></i></div><div class="brandname">Ù‡Ù†Ø±Ø³ØªØ§Ù† Ù†ÛŒÚ©Ø§Ù† Ú©Ø§ÙˆÙ‡ Ø¨Ù†Ø§Ø¨<small>Ø³Ø§Ù…Ø§Ù†Ù‡ Ù…Ø¯ÛŒØ±ÛŒØª Ø¢Ù…ÙˆØ²Ø´ÛŒ</small></div></div>
+    <div class="profile"><div class="avatar"><i class="fa-solid fa-user"></i></div><span><?= htmlspecialchars($_SESSION['user_name'] ?? 'Ù…Ø¯ÛŒØ±') ?><br><small>Ù…Ø¯ÛŒØ± Ú©Ù„</small></span></div>
 </header>
 
 <aside class="sidebar">
-    <div class="sidetitle">صفحات اصلی</div>
-    <a href="panel.php" class="link"><i class="fa-solid fa-house"></i><span class="text">داشبورد</span></a>
+    <div class="sidetitle">ØµÙØ­Ø§Øª Ø§ØµÙ„ÛŒ</div>
+    <a href="panel.php" class="link"><i class="fa-solid fa-house"></i><span class="text">Ø¯Ø§Ø´Ø¨ÙˆØ±Ø¯</span></a>
     <div class="divider"></div>
-    <div class="sidetitle">کاربران و امنیت</div>
-    <a href="users.php" class="link"><i class="fa-solid fa-users"></i><span class="text">مدیریت کاربران</span></a>
-    <a href="roles.php" class="link"><i class="fa-solid fa-user-shield"></i><span class="text">نقش‌ها</span></a>
+    <div class="sidetitle">Ú©Ø§Ø±Ø¨Ø±Ø§Ù† Ùˆ Ø§Ù…Ù†ÛŒØª</div>
+    <a href="users.php" class="link"><i class="fa-solid fa-users"></i><span class="text">Ù…Ø¯ÛŒØ±ÛŒØª Ú©Ø§Ø±Ø¨Ø±Ø§Ù†</span></a>
+    <a href="roles.php" class="link"><i class="fa-solid fa-user-shield"></i><span class="text">Ù†Ù‚Ø´â€ŒÙ‡Ø§</span></a>
     <div class="divider"></div>
-    <div class="sidetitle">مدیریت آموزشی</div>
+    <div class="sidetitle">Ù…Ø¯ÛŒØ±ÛŒØª Ø¢Ù…ÙˆØ²Ø´ÛŒ</div>
     <details class="group">
-        <summary><i class="fa-solid fa-graduation-cap"></i>مدیریت آموزشی</summary>
+        <summary><i class="fa-solid fa-graduation-cap"></i>Ù…Ø¯ÛŒØ±ÛŒØª Ø¢Ù…ÙˆØ²Ø´ÛŒ</summary>
         <div class="submenu">
-            <a href="students.php" class="link"><i class="fa-solid fa-user-graduate"></i> دانش‌آموزان</a>
-            <a href="teachers.php" class="link"><i class="fa-solid fa-chalkboard-user"></i> معلمان</a>
-            <a href="classes.php" class="link"><i class="fa-solid fa-school"></i> کلاس‌ها</a>
-            <a href="subjects.php" class="link"><i class="fa-solid fa-book"></i> دروس</a>
-            <a href="grades.php" class="link"><i class="fa-solid fa-star"></i> نمرات</a>
-            <a href="years.php" class="link"><i class="fa-solid fa-calendar-days"></i> سال تحصیلی</a>
+            <a href="students.php" class="link"><i class="fa-solid fa-user-graduate"></i> Ø¯Ø§Ù†Ø´â€ŒØ¢Ù…ÙˆØ²Ø§Ù†</a>
+            <a href="teachers.php" class="link"><i class="fa-solid fa-chalkboard-user"></i> Ù…Ø¹Ù„Ù…Ø§Ù†</a>
+            <a href="classes.php" class="link"><i class="fa-solid fa-school"></i> Ú©Ù„Ø§Ø³â€ŒÙ‡Ø§</a>
+            <a href="subjects.php" class="link"><i class="fa-solid fa-book"></i> Ø¯Ø±ÙˆØ³</a>
+            <a href="grades.php" class="link"><i class="fa-solid fa-star"></i> Ù†Ù…Ø±Ø§Øª</a>
+            <a href="years.php" class="link"><i class="fa-solid fa-calendar-days"></i> Ø³Ø§Ù„ ØªØ­ØµÛŒÙ„ÛŒ</a>
         </div>
     </details>
     <div class="divider"></div>
-    <div class="sidetitle">محتوا و فعالیت‌ها</div>
-    <a href="news.php" class="link active"><i class="fa-solid fa-bullhorn"></i><span class="text">اخبار و اطلاعیه‌ها</span></a>
-    <a href="projects.php" class="link"><i class="fa-solid fa-diagram-project"></i><span class="text">پروژه‌ها</span></a>
-    <a href="articles.php" class="link"><i class="fa-solid fa-newspaper"></i><span class="text">مقالات</span></a>
-    <a href="files.php" class="link"><i class="fa-solid fa-folder-open"></i><span class="text">مدیریت فایل‌ها</span></a>
+    <div class="sidetitle">Ù…Ø­ØªÙˆØ§ Ùˆ ÙØ¹Ø§Ù„ÛŒØªâ€ŒÙ‡Ø§</div>
+    <a href="news.php" class="link active"><i class="fa-solid fa-bullhorn"></i><span class="text">Ø§Ø®Ø¨Ø§Ø± Ùˆ Ø§Ø·Ù„Ø§Ø¹ÛŒÙ‡â€ŒÙ‡Ø§</span></a>
+    <a href="../../soon.html" class="link"><i class="fa-solid fa-diagram-project"></i><span class="text">Ù¾Ø±ÙˆÚ˜Ù‡â€ŒÙ‡Ø§</span></a>
+    <a href="articles.php" class="link"><i class="fa-solid fa-newspaper"></i><span class="text">Ù…Ù‚Ø§Ù„Ø§Øª</span></a>
+    <a href="../../soon.html" class="link"><i class="fa-solid fa-folder-open"></i><span class="text">Ù…Ø¯ÛŒØ±ÛŒØª ÙØ§ÛŒÙ„â€ŒÙ‡Ø§</span></a>
     <div class="divider"></div>
-    <a href="settings.php" class="link"><i class="fa-solid fa-gear"></i><span class="text">تنظیمات سامانه</span></a>
-    <a href="../logout.php" class="link" style="color: #ffb3b3;"><i class="fa-solid fa-right-from-bracket"></i><span class="text">خروج از حساب</span></a>
+    <a href="../../soon.html" class="link"><i class="fa-solid fa-gear"></i><span class="text">ØªÙ†Ø¸ÛŒÙ…Ø§Øª Ø³Ø§Ù…Ø§Ù†Ù‡</span></a>
+    <a href="../../logout.php" class="link" style="color: #ffb3b3;"><i class="fa-solid fa-right-from-bracket"></i><span class="text">Ø®Ø±ÙˆØ¬ Ø§Ø² Ø­Ø³Ø§Ø¨</span></a>
 </aside>
 
 <main class="main">
     <div class="pagehead">
-        <div><h1><i class="fa-solid fa-bullhorn"></i> مدیریت اخبار و اطلاعیه‌ها</h1><p>ثبت و مدیریت محتوای هنرستان.</p></div>
-        <a href="add_news.php" class="primary"><i class="fa-solid fa-plus"></i> ثبت خبر جدید</a>
+        <div><h1><i class="fa-solid fa-bullhorn"></i> Ù…Ø¯ÛŒØ±ÛŒØª Ø§Ø®Ø¨Ø§Ø± Ùˆ Ø§Ø·Ù„Ø§Ø¹ÛŒÙ‡â€ŒÙ‡Ø§</h1><p>Ø«Ø¨Øª Ùˆ Ù…Ø¯ÛŒØ±ÛŒØª Ù…Ø­ØªÙˆØ§ÛŒ Ù‡Ù†Ø±Ø³ØªØ§Ù†.</p></div>
+        <a href="add_news.php" class="primary"><i class="fa-solid fa-plus"></i> Ø«Ø¨Øª Ø®Ø¨Ø± Ø¬Ø¯ÛŒØ¯</a>
     </div>
 
-    <?php if ($msg === 'deleted'): ?><div class="msg msg-success">خبر با موفقیت حذف شد.</div><?php endif; ?>
-    <?php if ($err === 'notfound'): ?><div class="msg msg-error">خبر مورد نظر یافت نشد.</div><?php endif; ?>
+    <?php if ($msg === 'deleted'): ?><div class="msg msg-success">Ø®Ø¨Ø± Ø¨Ø§ Ù…ÙˆÙÙ‚ÛŒØª Ø­Ø°Ù Ø´Ø¯.</div><?php endif; ?>
+    <?php if ($err === 'notfound'): ?><div class="msg msg-error">Ø®Ø¨Ø± Ù…ÙˆØ±Ø¯ Ù†Ø¸Ø± ÛŒØ§ÙØª Ù†Ø´Ø¯.</div><?php endif; ?>
 
     <div class="stats">
-        <div class="card"><div class="number"><?= $totalNews ?></div><div class="label">تعداد اخبار</div></div>
+        <div class="card"><div class="number"><?= $totalNews ?></div><div class="label">ØªØ¹Ø¯Ø§Ø¯ Ø§Ø®Ø¨Ø§Ø±</div></div>
     </div>
 
     <div class="panel">
-        <div class="title">فهرست اخبار و اطلاعیه‌ها</div>
+        <div class="title">ÙÙ‡Ø±Ø³Øª Ø§Ø®Ø¨Ø§Ø± Ùˆ Ø§Ø·Ù„Ø§Ø¹ÛŒÙ‡â€ŒÙ‡Ø§</div>
         <div class="tablewrap">
             <table>
-                <tr><th>#</th><th>عنوان</th><th>مدرسه</th><th>تاریخ انتشار</th><th>عملیات</th></tr>
+                <tr><th>#</th><th>Ø¹Ù†ÙˆØ§Ù†</th><th>Ù…Ø¯Ø±Ø³Ù‡</th><th>ØªØ§Ø±ÛŒØ® Ø§Ù†ØªØ´Ø§Ø±</th><th>Ø¹Ù…Ù„ÛŒØ§Øª</th></tr>
                 <?php if (count($news) > 0): ?>
                     <?php $i = 1; foreach ($news as $n): ?>
                         <tr>
@@ -145,14 +142,14 @@ $totalNews = count($news);
                             <td><?= htmlspecialchars($n['published_at'] ?? '-') ?></td>
                             <td>
                                 <div class="actions">
-                                    <a href="edit_news.php?id=<?= $n['id'] ?>" class="btn-sm btn-edit"><i class="fa-solid fa-pen"></i> ویرایش</a>
-                                    <a href="delete_news.php?id=<?= $n['id'] ?>" class="btn-sm btn-delete" onclick="return confirm('آیا از حذف این خبر مطمئن هستید؟');"><i class="fa-solid fa-trash"></i> حذف</a>
+                                    <a href="edit_news.php?id=<?= $n['id'] ?>" class="btn-sm btn-edit"><i class="fa-solid fa-pen"></i> ÙˆÛŒØ±Ø§ÛŒØ´</a>
+                                    <a href="delete_news.php?id=<?= $n['id'] ?>" class="btn-sm btn-delete" onclick="return confirm('Ø¢ÛŒØ§ Ø§Ø² Ø­Ø°Ù Ø§ÛŒÙ† Ø®Ø¨Ø± Ù…Ø·Ù…Ø¦Ù† Ù‡Ø³ØªÛŒØ¯ØŸ');"><i class="fa-solid fa-trash"></i> Ø­Ø°Ù</a>
                                 </div>
                             </td>
                         </tr>
                     <?php endforeach; ?>
                 <?php else: ?>
-                    <tr><td colspan="5" style="text-align:center;">خبری ثبت نشده است.</td></tr>
+                    <tr><td colspan="5" style="text-align:center;">Ø®Ø¨Ø±ÛŒ Ø«Ø¨Øª Ù†Ø´Ø¯Ù‡ Ø§Ø³Øª.</td></tr>
                 <?php endif; ?>
             </table>
         </div>
@@ -160,3 +157,4 @@ $totalNews = count($news);
 </main>
 </body>
 </html>
+

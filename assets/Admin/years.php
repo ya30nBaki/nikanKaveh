@@ -1,8 +1,5 @@
 <?php
-session_start();
-require_once 'config.php';
-
-if (!isset($_SESSION['user_id'])) { header('Location: ../login.php'); exit; }
+require_once 'auth.php';
 
 $years = $conn->query("SELECT * FROM academic_years ORDER BY id DESC")->fetchAll(PDO::FETCH_ASSOC);
 $totalYears = count($years);
@@ -12,7 +9,7 @@ $totalYears = count($years);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مدیریت سال تحصیلی | هنرستان نیکان کاوه</title>
+    <title>Ù…Ø¯ÛŒØ±ÛŒØª Ø³Ø§Ù„ ØªØ­ØµÛŒÙ„ÛŒ | Ù‡Ù†Ø±Ø³ØªØ§Ù† Ù†ÛŒÚ©Ø§Ù† Ú©Ø§ÙˆÙ‡</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
@@ -33,7 +30,7 @@ $totalYears = count($years);
         .group { margin-bottom: 4px; }
         .group summary { list-style: none; }
         .group summary::-webkit-details-marker { display: none; }
-        .group summary::after { content: "‹"; margin-right: auto; font-size: 17px; }
+        .group summary::after { content: "â€¹"; margin-right: auto; font-size: 17px; }
         .group[open] summary::after { transform: rotate(-90deg); }
         .submenu { padding-right: 17px; margin: 3px 0 7px; }
         .submenu .link { font-size: 11px; padding: 9px 12px; color: #e4d6d8; border-right: 2px solid #a78389; border-radius: 0 5px 5px 0; }
@@ -69,54 +66,54 @@ $totalYears = count($years);
 <body>
 
 <header class="head">
-    <div class="brand"><div class="logo"><i class="fa-solid fa-graduation-cap"></i></div><div class="brandname">هنرستان نیکان کاوه بناب<small>سامانه مدیریت آموزشی</small></div></div>
-    <div class="profile"><div class="avatar"><i class="fa-solid fa-user"></i></div><span><?= htmlspecialchars($_SESSION['user_name'] ?? 'مدیر') ?><br><small>مدیر کل</small></span></div>
+    <div class="brand"><div class="logo"><i class="fa-solid fa-graduation-cap"></i></div><div class="brandname">Ù‡Ù†Ø±Ø³ØªØ§Ù† Ù†ÛŒÚ©Ø§Ù† Ú©Ø§ÙˆÙ‡ Ø¨Ù†Ø§Ø¨<small>Ø³Ø§Ù…Ø§Ù†Ù‡ Ù…Ø¯ÛŒØ±ÛŒØª Ø¢Ù…ÙˆØ²Ø´ÛŒ</small></div></div>
+    <div class="profile"><div class="avatar"><i class="fa-solid fa-user"></i></div><span><?= htmlspecialchars($_SESSION['user_name'] ?? 'Ù…Ø¯ÛŒØ±') ?><br><small>Ù…Ø¯ÛŒØ± Ú©Ù„</small></span></div>
 </header>
 
 <aside class="sidebar">
-    <div class="sidetitle">صفحات اصلی</div>
-    <a href="panel.php" class="link"><i class="fa-solid fa-house"></i><span class="text">داشبورد</span></a>
+    <div class="sidetitle">ØµÙØ­Ø§Øª Ø§ØµÙ„ÛŒ</div>
+    <a href="panel.php" class="link"><i class="fa-solid fa-house"></i><span class="text">Ø¯Ø§Ø´Ø¨ÙˆØ±Ø¯</span></a>
     <div class="divider"></div>
-    <div class="sidetitle">کاربران و امنیت</div>
-    <a href="users.php" class="link"><i class="fa-solid fa-users"></i><span class="text">مدیریت کاربران</span></a>
-    <a href="roles.php" class="link"><i class="fa-solid fa-user-shield"></i><span class="text">نقش‌ها</span></a>
+    <div class="sidetitle">Ú©Ø§Ø±Ø¨Ø±Ø§Ù† Ùˆ Ø§Ù…Ù†ÛŒØª</div>
+    <a href="users.php" class="link"><i class="fa-solid fa-users"></i><span class="text">Ù…Ø¯ÛŒØ±ÛŒØª Ú©Ø§Ø±Ø¨Ø±Ø§Ù†</span></a>
+    <a href="roles.php" class="link"><i class="fa-solid fa-user-shield"></i><span class="text">Ù†Ù‚Ø´â€ŒÙ‡Ø§</span></a>
     <div class="divider"></div>
-    <div class="sidetitle">مدیریت آموزشی</div>
+    <div class="sidetitle">Ù…Ø¯ÛŒØ±ÛŒØª Ø¢Ù…ÙˆØ²Ø´ÛŒ</div>
     <details class="group" open>
-        <summary><i class="fa-solid fa-graduation-cap"></i>مدیریت آموزشی</summary>
+        <summary><i class="fa-solid fa-graduation-cap"></i>Ù…Ø¯ÛŒØ±ÛŒØª Ø¢Ù…ÙˆØ²Ø´ÛŒ</summary>
         <div class="submenu">
-            <a href="students.php" class="link"><i class="fa-solid fa-user-graduate"></i> دانش‌آموزان</a>
-            <a href="teachers.php" class="link"><i class="fa-solid fa-chalkboard-user"></i> معلمان</a>
-            <a href="classes.php" class="link"><i class="fa-solid fa-school"></i> کلاس‌ها</a>
-            <a href="subjects.php" class="link"><i class="fa-solid fa-book"></i> دروس</a>
-            <a href="grades.php" class="link"><i class="fa-solid fa-star"></i> نمرات</a>
-            <a href="years.php" class="link active"><i class="fa-solid fa-calendar-days"></i> سال تحصیلی</a>
+            <a href="students.php" class="link"><i class="fa-solid fa-user-graduate"></i> Ø¯Ø§Ù†Ø´â€ŒØ¢Ù…ÙˆØ²Ø§Ù†</a>
+            <a href="teachers.php" class="link"><i class="fa-solid fa-chalkboard-user"></i> Ù…Ø¹Ù„Ù…Ø§Ù†</a>
+            <a href="classes.php" class="link"><i class="fa-solid fa-school"></i> Ú©Ù„Ø§Ø³â€ŒÙ‡Ø§</a>
+            <a href="subjects.php" class="link"><i class="fa-solid fa-book"></i> Ø¯Ø±ÙˆØ³</a>
+            <a href="grades.php" class="link"><i class="fa-solid fa-star"></i> Ù†Ù…Ø±Ø§Øª</a>
+            <a href="years.php" class="link active"><i class="fa-solid fa-calendar-days"></i> Ø³Ø§Ù„ ØªØ­ØµÛŒÙ„ÛŒ</a>
         </div>
     </details>
     <div class="divider"></div>
-    <div class="sidetitle">محتوا و فعالیت‌ها</div>
-    <a href="news.php" class="link"><i class="fa-solid fa-bullhorn"></i><span class="text">اخبار و اطلاعیه‌ها</span></a>
-    <a href="projects.php" class="link"><i class="fa-solid fa-diagram-project"></i><span class="text">پروژه‌ها</span></a>
-    <a href="articles.php" class="link"><i class="fa-solid fa-newspaper"></i><span class="text">مقالات</span></a>
-    <a href="files.php" class="link"><i class="fa-solid fa-folder-open"></i><span class="text">مدیریت فایل‌ها</span></a>
+    <div class="sidetitle">Ù…Ø­ØªÙˆØ§ Ùˆ ÙØ¹Ø§Ù„ÛŒØªâ€ŒÙ‡Ø§</div>
+    <a href="news.php" class="link"><i class="fa-solid fa-bullhorn"></i><span class="text">Ø§Ø®Ø¨Ø§Ø± Ùˆ Ø§Ø·Ù„Ø§Ø¹ÛŒÙ‡â€ŒÙ‡Ø§</span></a>
+    <a href="../../soon.html" class="link"><i class="fa-solid fa-diagram-project"></i><span class="text">Ù¾Ø±ÙˆÚ˜Ù‡â€ŒÙ‡Ø§</span></a>
+    <a href="articles.php" class="link"><i class="fa-solid fa-newspaper"></i><span class="text">Ù…Ù‚Ø§Ù„Ø§Øª</span></a>
+    <a href="../../soon.html" class="link"><i class="fa-solid fa-folder-open"></i><span class="text">Ù…Ø¯ÛŒØ±ÛŒØª ÙØ§ÛŒÙ„â€ŒÙ‡Ø§</span></a>
     <div class="divider"></div>
-    <a href="settings.php" class="link"><i class="fa-solid fa-gear"></i><span class="text">تنظیمات سامانه</span></a>
-    <a href="../logout.php" class="link" style="color: #ffb3b3;"><i class="fa-solid fa-right-from-bracket"></i><span class="text">خروج از حساب</span></a>
+    <a href="../../soon.html" class="link"><i class="fa-solid fa-gear"></i><span class="text">ØªÙ†Ø¸ÛŒÙ…Ø§Øª Ø³Ø§Ù…Ø§Ù†Ù‡</span></a>
+    <a href="../../logout.php" class="link" style="color: #ffb3b3;"><i class="fa-solid fa-right-from-bracket"></i><span class="text">Ø®Ø±ÙˆØ¬ Ø§Ø² Ø­Ø³Ø§Ø¨</span></a>
 </aside>
 
 <main class="main">
     <div class="pagehead">
-        <div><h1><i class="fa-solid fa-calendar-days"></i> مدیریت سال تحصیلی</h1><p>تعریف و انتخاب سال تحصیلی فعال.</p></div>
-        <a href="add_year.php" class="primary"><i class="fa-solid fa-plus"></i> افزودن سال تحصیلی</a>
+        <div><h1><i class="fa-solid fa-calendar-days"></i> Ù…Ø¯ÛŒØ±ÛŒØª Ø³Ø§Ù„ ØªØ­ØµÛŒÙ„ÛŒ</h1><p>ØªØ¹Ø±ÛŒÙ Ùˆ Ø§Ù†ØªØ®Ø§Ø¨ Ø³Ø§Ù„ ØªØ­ØµÛŒÙ„ÛŒ ÙØ¹Ø§Ù„.</p></div>
+        <a href="add_year.php" class="primary"><i class="fa-solid fa-plus"></i> Ø§ÙØ²ÙˆØ¯Ù† Ø³Ø§Ù„ ØªØ­ØµÛŒÙ„ÛŒ</a>
     </div>
     <div class="stats">
-        <div class="card"><div class="number"><?= $totalYears ?></div><div class="label">تعداد سال‌های تحصیلی</div></div>
+        <div class="card"><div class="number"><?= $totalYears ?></div><div class="label">ØªØ¹Ø¯Ø§Ø¯ Ø³Ø§Ù„â€ŒÙ‡Ø§ÛŒ ØªØ­ØµÛŒÙ„ÛŒ</div></div>
     </div>
     <div class="panel">
-        <div class="title">فهرست سال‌های تحصیلی</div>
+        <div class="title">ÙÙ‡Ø±Ø³Øª Ø³Ø§Ù„â€ŒÙ‡Ø§ÛŒ ØªØ­ØµÛŒÙ„ÛŒ</div>
         <div class="tablewrap">
             <table>
-                <tr><th>#</th><th>سال تحصیلی</th><th>تاریخ شروع</th><th>تاریخ پایان</th><th>وضعیت</th></tr>
+                <tr><th>#</th><th>Ø³Ø§Ù„ ØªØ­ØµÛŒÙ„ÛŒ</th><th>ØªØ§Ø±ÛŒØ® Ø´Ø±ÙˆØ¹</th><th>ØªØ§Ø±ÛŒØ® Ù¾Ø§ÛŒØ§Ù†</th><th>ÙˆØ¶Ø¹ÛŒØª</th></tr>
                 <?php if (count($years) > 0): ?>
                     <?php $i = 1; foreach ($years as $y): ?>
                         <tr>
@@ -124,11 +121,11 @@ $totalYears = count($years);
                             <td><?= htmlspecialchars($y['year']) ?></td>
                             <td><?= htmlspecialchars($y['start_date'] ?? '-') ?></td>
                             <td><?= htmlspecialchars($y['end_date'] ?? '-') ?></td>
-                            <td><span class="status">فعال</span></td>
+                            <td><span class="status">ÙØ¹Ø§Ù„</span></td>
                         </tr>
                     <?php endforeach; ?>
                 <?php else: ?>
-                    <tr><td colspan="5" style="text-align:center;">سال تحصیلی ثبت نشده است.</td></tr>
+                    <tr><td colspan="5" style="text-align:center;">Ø³Ø§Ù„ ØªØ­ØµÛŒÙ„ÛŒ Ø«Ø¨Øª Ù†Ø´Ø¯Ù‡ Ø§Ø³Øª.</td></tr>
                 <?php endif; ?>
             </table>
         </div>
@@ -136,3 +133,4 @@ $totalYears = count($years);
 </main>
 </body>
 </html>
+

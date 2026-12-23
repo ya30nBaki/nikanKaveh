@@ -1,11 +1,5 @@
 <?php
-session_start();
-require_once 'config.php';
-
-if (!isset($_SESSION['user_id'])) {
-    header('Location: ../login.php');
-    exit;
-}
+require_once 'auth.php';
 
 $message = '';
 $error = '';
@@ -22,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $status    = $_POST['status'] ?? 'active';
 
     if ($school_id === '' || $role_id === '' || $name === '' || $password === '') {
-        $error = 'لطفاً فیلدهای اجباری را پر کنید.';
+        $error = 'Ù„Ø·ÙØ§Ù‹ ÙÛŒÙ„Ø¯Ù‡Ø§ÛŒ Ø§Ø¬Ø¨Ø§Ø±ÛŒ Ø±Ø§ Ù¾Ø± Ú©Ù†ÛŒØ¯.';
     } else {
         $hashed = password_hash($password, PASSWORD_DEFAULT);
         try {
@@ -32,10 +26,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':email' => $email ?: null, ':phone' => $phone ?: null,
                 ':password' => $hashed, ':status' => $status,
             ]);
-            $message = 'کاربر با موفقیت اضافه شد.';
+            $message = 'Ú©Ø§Ø±Ø¨Ø± Ø¨Ø§ Ù…ÙˆÙÙ‚ÛŒØª Ø§Ø¶Ø§ÙÙ‡ Ø´Ø¯.';
             $_POST = [];
         } catch (PDOException $e) {
-            $error = $e->getCode() == 23000 ? 'این ایمیل قبلاً ثبت شده است.' : 'خطا: ' . $e->getMessage();
+            $error = $e->getCode() == 23000 ? 'Ø§ÛŒÙ† Ø§ÛŒÙ…ÛŒÙ„ Ù‚Ø¨Ù„Ø§Ù‹ Ø«Ø¨Øª Ø´Ø¯Ù‡ Ø§Ø³Øª.' : 'Ø®Ø·Ø§: ' . $e->getMessage();
         }
     }
 }
@@ -45,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>افزودن کاربر | هنرستان نیکان کاوه</title>
+    <title>Ø§ÙØ²ÙˆØ¯Ù† Ú©Ø§Ø±Ø¨Ø± | Ù‡Ù†Ø±Ø³ØªØ§Ù† Ù†ÛŒÚ©Ø§Ù† Ú©Ø§ÙˆÙ‡</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
@@ -66,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .group { margin-bottom: 4px; }
         .group summary { list-style: none; }
         .group summary::-webkit-details-marker { display: none; }
-        .group summary::after { content: "‹"; margin-right: auto; font-size: 17px; }
+        .group summary::after { content: "â€¹"; margin-right: auto; font-size: 17px; }
         .group[open] summary::after { transform: rotate(-90deg); }
         .submenu { padding-right: 17px; margin: 3px 0 7px; }
         .submenu .link { font-size: 11px; padding: 9px 12px; color: #e4d6d8; border-right: 2px solid #a78389; border-radius: 0 5px 5px 0; }
@@ -101,49 +95,49 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <header class="head">
     <div class="brand">
         <div class="logo"><i class="fa-solid fa-graduation-cap"></i></div>
-        <div class="brandname">هنرستان نیکان کاوه بناب<small>سامانه مدیریت آموزشی</small></div>
+        <div class="brandname">Ù‡Ù†Ø±Ø³ØªØ§Ù† Ù†ÛŒÚ©Ø§Ù† Ú©Ø§ÙˆÙ‡ Ø¨Ù†Ø§Ø¨<small>Ø³Ø§Ù…Ø§Ù†Ù‡ Ù…Ø¯ÛŒØ±ÛŒØª Ø¢Ù…ÙˆØ²Ø´ÛŒ</small></div>
     </div>
     <div class="profile">
         <div class="avatar"><i class="fa-solid fa-user"></i></div>
-        <span><?= htmlspecialchars($_SESSION['user_name'] ?? 'مدیر') ?><br><small>مدیر کل</small></span>
+        <span><?= htmlspecialchars($_SESSION['user_name'] ?? 'Ù…Ø¯ÛŒØ±') ?><br><small>Ù…Ø¯ÛŒØ± Ú©Ù„</small></span>
     </div>
 </header>
 
 <aside class="sidebar">
-    <div class="sidetitle">صفحات اصلی</div>
-    <a href="panel.php" class="link"><i class="fa-solid fa-house"></i><span class="text">داشبورد</span></a>
+    <div class="sidetitle">ØµÙØ­Ø§Øª Ø§ØµÙ„ÛŒ</div>
+    <a href="panel.php" class="link"><i class="fa-solid fa-house"></i><span class="text">Ø¯Ø§Ø´Ø¨ÙˆØ±Ø¯</span></a>
     <div class="divider"></div>
-    <div class="sidetitle">کاربران و امنیت</div>
-    <a href="users.php" class="link active"><i class="fa-solid fa-users"></i><span class="text">مدیریت کاربران</span></a>
-    <a href="roles.php" class="link"><i class="fa-solid fa-user-shield"></i><span class="text">نقش‌ها و دسترسی‌ها</span></a>
+    <div class="sidetitle">Ú©Ø§Ø±Ø¨Ø±Ø§Ù† Ùˆ Ø§Ù…Ù†ÛŒØª</div>
+    <a href="users.php" class="link active"><i class="fa-solid fa-users"></i><span class="text">Ù…Ø¯ÛŒØ±ÛŒØª Ú©Ø§Ø±Ø¨Ø±Ø§Ù†</span></a>
+    <a href="roles.php" class="link"><i class="fa-solid fa-user-shield"></i><span class="text">Ù†Ù‚Ø´â€ŒÙ‡Ø§ Ùˆ Ø¯Ø³ØªØ±Ø³ÛŒâ€ŒÙ‡Ø§</span></a>
     <div class="divider"></div>
-    <div class="sidetitle">مدیریت آموزشی</div>
+    <div class="sidetitle">Ù…Ø¯ÛŒØ±ÛŒØª Ø¢Ù…ÙˆØ²Ø´ÛŒ</div>
     <details class="group">
-        <summary><i class="fa-solid fa-graduation-cap"></i>مدیریت آموزشی</summary>
+        <summary><i class="fa-solid fa-graduation-cap"></i>Ù…Ø¯ÛŒØ±ÛŒØª Ø¢Ù…ÙˆØ²Ø´ÛŒ</summary>
         <div class="submenu">
-            <a href="students.php" class="link"><i class="fa-solid fa-user-graduate"></i> دانش‌آموزان</a>
-            <a href="teachers.php" class="link"><i class="fa-solid fa-chalkboard-user"></i> معلمان</a>
-            <a href="classes.php" class="link"><i class="fa-solid fa-school"></i> کلاس‌ها</a>
-            <a href="subjects.php" class="link"><i class="fa-solid fa-book"></i> دروس</a>
-            <a href="grades.php" class="link"><i class="fa-solid fa-star"></i> نمرات</a>
-            <a href="years.php" class="link"><i class="fa-solid fa-calendar-days"></i> سال تحصیلی</a>
+            <a href="students.php" class="link"><i class="fa-solid fa-user-graduate"></i> Ø¯Ø§Ù†Ø´â€ŒØ¢Ù…ÙˆØ²Ø§Ù†</a>
+            <a href="teachers.php" class="link"><i class="fa-solid fa-chalkboard-user"></i> Ù…Ø¹Ù„Ù…Ø§Ù†</a>
+            <a href="classes.php" class="link"><i class="fa-solid fa-school"></i> Ú©Ù„Ø§Ø³â€ŒÙ‡Ø§</a>
+            <a href="subjects.php" class="link"><i class="fa-solid fa-book"></i> Ø¯Ø±ÙˆØ³</a>
+            <a href="grades.php" class="link"><i class="fa-solid fa-star"></i> Ù†Ù…Ø±Ø§Øª</a>
+            <a href="years.php" class="link"><i class="fa-solid fa-calendar-days"></i> Ø³Ø§Ù„ ØªØ­ØµÛŒÙ„ÛŒ</a>
         </div>
     </details>
     <div class="divider"></div>
-    <div class="sidetitle">محتوا و فعالیت‌ها</div>
-    <a href="news.php" class="link"><i class="fa-solid fa-bullhorn"></i><span class="text">اخبار و اطلاعیه‌ها</span></a>
-    <a href="projects.php" class="link"><i class="fa-solid fa-diagram-project"></i><span class="text">پروژه‌ها</span></a>
-    <a href="articles.php" class="link"><i class="fa-solid fa-newspaper"></i><span class="text">مقالات</span></a>
-    <a href="files.php" class="link"><i class="fa-solid fa-folder-open"></i><span class="text">مدیریت فایل‌ها</span></a>
+    <div class="sidetitle">Ù…Ø­ØªÙˆØ§ Ùˆ ÙØ¹Ø§Ù„ÛŒØªâ€ŒÙ‡Ø§</div>
+    <a href="news.php" class="link"><i class="fa-solid fa-bullhorn"></i><span class="text">Ø§Ø®Ø¨Ø§Ø± Ùˆ Ø§Ø·Ù„Ø§Ø¹ÛŒÙ‡â€ŒÙ‡Ø§</span></a>
+    <a href="../../soon.html" class="link"><i class="fa-solid fa-diagram-project"></i><span class="text">Ù¾Ø±ÙˆÚ˜Ù‡â€ŒÙ‡Ø§</span></a>
+    <a href="articles.php" class="link"><i class="fa-solid fa-newspaper"></i><span class="text">Ù…Ù‚Ø§Ù„Ø§Øª</span></a>
+    <a href="../../soon.html" class="link"><i class="fa-solid fa-folder-open"></i><span class="text">Ù…Ø¯ÛŒØ±ÛŒØª ÙØ§ÛŒÙ„â€ŒÙ‡Ø§</span></a>
     <div class="divider"></div>
-    <a href="settings.php" class="link"><i class="fa-solid fa-gear"></i><span class="text">تنظیمات سامانه</span></a>
-    <a href="../logout.php" class="link" style="color: #ffb3b3;"><i class="fa-solid fa-right-from-bracket"></i><span class="text">خروج از حساب</span></a>
+    <a href="../../soon.html" class="link"><i class="fa-solid fa-gear"></i><span class="text">ØªÙ†Ø¸ÛŒÙ…Ø§Øª Ø³Ø§Ù…Ø§Ù†Ù‡</span></a>
+    <a href="../../logout.php" class="link" style="color: #ffb3b3;"><i class="fa-solid fa-right-from-bracket"></i><span class="text">Ø®Ø±ÙˆØ¬ Ø§Ø² Ø­Ø³Ø§Ø¨</span></a>
 </aside>
 
 <main class="main">
     <div class="pagehead">
-        <div><h1><i class="fa-solid fa-user-plus"></i> افزودن کاربر جدید</h1><p>ثبت نام کاربر جدید در سامانه.</p></div>
-        <a href="users.php" style="text-decoration:none; padding:8px 12px; background:#f4eeee; color:var(--main); border-radius:5px;"><i class="fa-solid fa-arrow-right"></i> بازگشت</a>
+        <div><h1><i class="fa-solid fa-user-plus"></i> Ø§ÙØ²ÙˆØ¯Ù† Ú©Ø§Ø±Ø¨Ø± Ø¬Ø¯ÛŒØ¯</h1><p>Ø«Ø¨Øª Ù†Ø§Ù… Ú©Ø§Ø±Ø¨Ø± Ø¬Ø¯ÛŒØ¯ Ø¯Ø± Ø³Ø§Ù…Ø§Ù†Ù‡.</p></div>
+        <a href="users.php" style="text-decoration:none; padding:8px 12px; background:#f4eeee; color:var(--main); border-radius:5px;"><i class="fa-solid fa-arrow-right"></i> Ø¨Ø§Ø²Ú¯Ø´Øª</a>
     </div>
 
     <div class="panel">
@@ -152,38 +146,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <form method="post" action="">
             <div class="formgrid">
-                <div class="field"><label>مدرسه *</label>
+                <div class="field"><label>Ù…Ø¯Ø±Ø³Ù‡ *</label>
                     <select name="school_id" required>
-                        <option value="">— انتخاب مدرسه —</option>
+                        <option value="">â€” Ø§Ù†ØªØ®Ø§Ø¨ Ù…Ø¯Ø±Ø³Ù‡ â€”</option>
                         <?php foreach ($schools as $s): ?>
                             <option value="<?= $s['id'] ?>" <?= ($_POST['school_id'] ?? '') == $s['id'] ? 'selected' : '' ?>><?= htmlspecialchars($s['name']) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
-                <div class="field"><label>نقش *</label>
+                <div class="field"><label>Ù†Ù‚Ø´ *</label>
                     <select name="role_id" required>
-                        <option value="">— انتخاب نقش —</option>
+                        <option value="">â€” Ø§Ù†ØªØ®Ø§Ø¨ Ù†Ù‚Ø´ â€”</option>
                         <?php foreach ($roles as $r): ?>
                             <option value="<?= $r['id'] ?>" <?= ($_POST['role_id'] ?? '') == $r['id'] ? 'selected' : '' ?>><?= htmlspecialchars($r['name']) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
-                <div class="field"><label>نام و نام خانوادگی *</label><input type="text" name="name" value="<?= htmlspecialchars($_POST['name'] ?? '') ?>" required></div>
-                <div class="field"><label>ایمیل</label><input type="email" name="email" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>"></div>
-                <div class="field"><label>موبایل</label><input type="text" name="phone" value="<?= htmlspecialchars($_POST['phone'] ?? '') ?>"></div>
-                <div class="field"><label>رمز عبور *</label><input type="password" name="password" required></div>
-                <div class="field"><label>وضعیت</label>
+                <div class="field"><label>Ù†Ø§Ù… Ùˆ Ù†Ø§Ù… Ø®Ø§Ù†ÙˆØ§Ø¯Ú¯ÛŒ *</label><input type="text" name="name" value="<?= htmlspecialchars($_POST['name'] ?? '') ?>" required></div>
+                <div class="field"><label>Ø§ÛŒÙ…ÛŒÙ„</label><input type="email" name="email" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>"></div>
+                <div class="field"><label>Ù…ÙˆØ¨Ø§ÛŒÙ„</label><input type="text" name="phone" value="<?= htmlspecialchars($_POST['phone'] ?? '') ?>"></div>
+                <div class="field"><label>Ø±Ù…Ø² Ø¹Ø¨ÙˆØ± *</label><input type="password" name="password" required></div>
+                <div class="field"><label>ÙˆØ¶Ø¹ÛŒØª</label>
                     <select name="status">
-                        <option value="active" <?= ($_POST['status'] ?? '') === 'active' ? 'selected' : '' ?>>فعال</option>
-                        <option value="inactive" <?= ($_POST['status'] ?? '') === 'inactive' ? 'selected' : '' ?>>غیرفعال</option>
-                        <option value="blocked" <?= ($_POST['status'] ?? '') === 'blocked' ? 'selected' : '' ?>>مسدود</option>
+                        <option value="active" <?= ($_POST['status'] ?? '') === 'active' ? 'selected' : '' ?>>ÙØ¹Ø§Ù„</option>
+                        <option value="inactive" <?= ($_POST['status'] ?? '') === 'inactive' ? 'selected' : '' ?>>ØºÛŒØ±ÙØ¹Ø§Ù„</option>
+                        <option value="blocked" <?= ($_POST['status'] ?? '') === 'blocked' ? 'selected' : '' ?>>Ù…Ø³Ø¯ÙˆØ¯</option>
                     </select>
                 </div>
             </div>
-            <button type="submit" class="primary" style="margin-top:15px;"><i class="fa-solid fa-user-plus"></i> ثبت کاربر</button>
+            <button type="submit" class="primary" style="margin-top:15px;"><i class="fa-solid fa-user-plus"></i> Ø«Ø¨Øª Ú©Ø§Ø±Ø¨Ø±</button>
         </form>
-        <a href="users.php" class="back-link"><i class="fa-solid fa-arrow-right"></i> برگشت به لیست</a>
+        <a href="users.php" class="back-link"><i class="fa-solid fa-arrow-right"></i> Ø¨Ø±Ú¯Ø´Øª Ø¨Ù‡ Ù„ÛŒØ³Øª</a>
     </div>
 </main>
 </body>
 </html>
+

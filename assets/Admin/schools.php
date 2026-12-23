@@ -1,11 +1,5 @@
 <?php
-session_start();
-require_once 'config.php';
-
-if (!isset($_SESSION['user_id'])) {
-    header('Location: ../login.php');
-    exit;
-}
+require_once 'auth.php';
 
 $sql = "SELECT s.id, s.name, s.address, s.phone, s.email,
         (SELECT COUNT(*) FROM users u WHERE u.school_id = s.id) AS user_count
@@ -22,7 +16,7 @@ $totalUsersInSchools = $conn->query("SELECT COUNT(*) FROM users")->fetchColumn()
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مدیریت مدارس | نیکان کاوه</title>
+    <title>Ù…Ø¯ÛŒØ±ÛŒØª Ù…Ø¯Ø§Ø±Ø³ | Ù†ÛŒÚ©Ø§Ù† Ú©Ø§ÙˆÙ‡</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 
@@ -317,59 +311,59 @@ $totalUsersInSchools = $conn->query("SELECT COUNT(*) FROM users")->fetchColumn()
 
     <header class="head">
         <div class="brand">
-            <div class="logo">☺</div>
-            <div class="brandname">هنرستان نیکان کاوه بناب<small>سامانه مدیریت</small></div>
+            <div class="logo">â˜º</div>
+            <div class="brandname">Ù‡Ù†Ø±Ø³ØªØ§Ù† Ù†ÛŒÚ©Ø§Ù† Ú©Ø§ÙˆÙ‡ Ø¨Ù†Ø§Ø¨<small>Ø³Ø§Ù…Ø§Ù†Ù‡ Ù…Ø¯ÛŒØ±ÛŒØª</small></div>
         </div>
         <div class="profile">
-            <div class="avatar">👤</div>
-            <span><?= htmlspecialchars($_SESSION['user_name'] ?? 'مدیر') ?><br><small>مدیر سیستم</small></span>
+            <div class="avatar">ðŸ‘¤</div>
+            <span><?= htmlspecialchars($_SESSION['user_name'] ?? 'Ù…Ø¯ÛŒØ±') ?><br><small>Ù…Ø¯ÛŒØ± Ø³ÛŒØ³ØªÙ…</small></span>
         </div>
     </header>
 
     <aside class="sidebar">
-        <div class="sidetitle">صفحات اصلی</div>
-        <a href="panel.php" class="link"><span class="text">داشبورد</span></a>
+        <div class="sidetitle">ØµÙØ­Ø§Øª Ø§ØµÙ„ÛŒ</div>
+        <a href="panel.php" class="link"><span class="text">Ø¯Ø§Ø´Ø¨ÙˆØ±Ø¯</span></a>
 
-        <div class="sidetitle">مدیریت</div>
-        <a href="users.php" class="link"><span class="text">مدیریت کاربران</span></a>
-        <a href="schools.php" class="link active"><span class="text">مدارس</span></a>
-        <a href="roles.php" class="link"><span class="text">نقش‌ها</span></a>
+        <div class="sidetitle">Ù…Ø¯ÛŒØ±ÛŒØª</div>
+        <a href="users.php" class="link"><span class="text">Ù…Ø¯ÛŒØ±ÛŒØª Ú©Ø§Ø±Ø¨Ø±Ø§Ù†</span></a>
+        <a href="schools.php" class="link active"><span class="text">Ù…Ø¯Ø§Ø±Ø³</span></a>
+        <a href="roles.php" class="link"><span class="text">Ù†Ù‚Ø´â€ŒÙ‡Ø§</span></a>
 
-        <a href="../logout.php" class="link" style="margin-top: 20px; color: #ffb3b3;"><span class="text">خروج از حساب</span></a>
+        <a href="../../logout.php" class="link" style="margin-top: 20px; color: #ffb3b3;"><span class="text">Ø®Ø±ÙˆØ¬ Ø§Ø² Ø­Ø³Ø§Ø¨</span></a>
     </aside>
 
     <main class="main">
 
         <div class="pagehead">
             <div>
-                <h1>مدیریت مدارس</h1>
-                <p>مشاهده و مدیریت مدارس سامانه.</p>
+                <h1>Ù…Ø¯ÛŒØ±ÛŒØª Ù…Ø¯Ø§Ø±Ø³</h1>
+                <p>Ù…Ø´Ø§Ù‡Ø¯Ù‡ Ùˆ Ù…Ø¯ÛŒØ±ÛŒØª Ù…Ø¯Ø§Ø±Ø³ Ø³Ø§Ù…Ø§Ù†Ù‡.</p>
             </div>
-            <a href="add_school.php" class="primary">+ افزودن مدرسه</a>
+            <a href="add_school.php" class="primary">+ Ø§ÙØ²ÙˆØ¯Ù† Ù…Ø¯Ø±Ø³Ù‡</a>
         </div>
 
         <div class="stats">
             <div class="card">
                 <div class="number"><?= $totalSchools ?></div>
-                <div class="label">تعداد کل مدارس</div>
+                <div class="label">ØªØ¹Ø¯Ø§Ø¯ Ú©Ù„ Ù…Ø¯Ø§Ø±Ø³</div>
             </div>
             <div class="card">
                 <div class="number"><?= $totalUsersInSchools ?></div>
-                <div class="label">کل کاربران مدارس</div>
+                <div class="label">Ú©Ù„ Ú©Ø§Ø±Ø¨Ø±Ø§Ù† Ù…Ø¯Ø§Ø±Ø³</div>
             </div>
         </div>
 
         <div class="panel">
-            <div class="title">فهرست مدارس</div>
+            <div class="title">ÙÙ‡Ø±Ø³Øª Ù…Ø¯Ø§Ø±Ø³</div>
             <div class="tablewrap">
                 <table>
                     <tr>
                         <th>#</th>
-                        <th>نام مدرسه</th>
-                        <th>آدرس</th>
-                        <th>تلفن</th>
-                        <th>ایمیل</th>
-                        <th>تعداد کاربران</th>
+                        <th>Ù†Ø§Ù… Ù…Ø¯Ø±Ø³Ù‡</th>
+                        <th>Ø¢Ø¯Ø±Ø³</th>
+                        <th>ØªÙ„ÙÙ†</th>
+                        <th>Ø§ÛŒÙ…ÛŒÙ„</th>
+                        <th>ØªØ¹Ø¯Ø§Ø¯ Ú©Ø§Ø±Ø¨Ø±Ø§Ù†</th>
                     </tr>
                     <?php if (count($schools) > 0): ?>
                         <?php $i = 1;
@@ -380,12 +374,12 @@ $totalUsersInSchools = $conn->query("SELECT COUNT(*) FROM users")->fetchColumn()
                                 <td><?= htmlspecialchars($s['address'] ?? '-') ?></td>
                                 <td><?= htmlspecialchars($s['phone'] ?? '-') ?></td>
                                 <td><?= htmlspecialchars($s['email'] ?? '-') ?></td>
-                                <td><span class="status"><?= $s['user_count'] ?> کاربر</span></td>
+                                <td><span class="status"><?= $s['user_count'] ?> Ú©Ø§Ø±Ø¨Ø±</span></td>
                             </tr>
                         <?php endforeach; ?>
                     <?php else: ?>
                         <tr>
-                            <td colspan="6" style="text-align:center;">هیچ مدرسه‌ای ثبت نشده است.</td>
+                            <td colspan="6" style="text-align:center;">Ù‡ÛŒÚ† Ù…Ø¯Ø±Ø³Ù‡â€ŒØ§ÛŒ Ø«Ø¨Øª Ù†Ø´Ø¯Ù‡ Ø§Ø³Øª.</td>
                         </tr>
                     <?php endif; ?>
                 </table>

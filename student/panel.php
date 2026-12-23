@@ -134,7 +134,7 @@ $initial = strtoupper(mb_substr($name, 0, 1, 'UTF-8'));
     <a href="panel.php" class="link active"><i class="fa-solid fa-user"></i><span class="text">پروفایل من</span></a>
     <a href="#grades" class="link"><i class="fa-solid fa-star"></i><span class="text">نمرات من</span></a>
     <div class="divider"></div>
-    <a href="../index.html" class="link"><i class="fa-solid fa-house"></i><span class="text">بازگشت به سایت</span></a>
+    <a href="../index.php" class="link"><i class="fa-solid fa-house"></i><span class="text">بازگشت به سایت</span></a>
     <a href="../logout.php" class="link" style="color: #ffb3b3;"><i class="fa-solid fa-right-from-bracket"></i><span class="text">خروج</span></a>
 </aside>
 

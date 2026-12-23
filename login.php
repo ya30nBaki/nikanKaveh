@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['user_name']  = $user['name'];
         $_SESSION['user_email'] = $user['email'];
 
-        header('Location: index.html');
+        header('Location: profile.php');
         exit;
       } else {
         $error = 'حساب کاربری شما فعال نیست. با پشتیبانی تماس بگیرید.';

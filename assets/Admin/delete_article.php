@@ -1,8 +1,5 @@
 <?php
-session_start();
-require_once 'config.php';
-
-if (!isset($_SESSION['user_id'])) { header('Location: ../login.php'); exit; }
+require_once 'auth.php';
 
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 if ($id <= 0) { header('Location: articles.php?err=notfound'); exit; }

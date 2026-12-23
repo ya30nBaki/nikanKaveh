@@ -22,5 +22,5 @@ if (ini_get("session.use_cookies")) {
 session_destroy();
 
 // برگشت به صفحه اصلی
-header('Location: index.html');
+header('Location: index.php');
 exit;

@@ -1,11 +1,5 @@
 <?php
-session_start();
-require_once 'config.php';
-
-if (!isset($_SESSION['user_id'])) {
-    header('Location: ../login.php');
-    exit;
-}
+require_once 'auth.php';
 
 $totalUsers = $conn->query("SELECT COUNT(*) FROM users")->fetchColumn();
 $activeUsers = $conn->query("SELECT COUNT(*) FROM users WHERE status = 'active'")->fetchColumn();
@@ -21,9 +15,9 @@ $recentUsers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 function statusLabel($status) {
     switch ($status) {
-        case 'active':   return ['فعال', 'status'];
-        case 'inactive': return ['غیرفعال', 'status waiting'];
-        case 'blocked':  return ['مسدود', 'status off'];
+        case 'active':   return ['ÙØ¹Ø§Ù„', 'status'];
+        case 'inactive': return ['ØºÛŒØ±ÙØ¹Ø§Ù„', 'status waiting'];
+        case 'blocked':  return ['Ù…Ø³Ø¯ÙˆØ¯', 'status off'];
         default:         return [$status, 'status'];
     }
 }
@@ -33,7 +27,7 @@ function statusLabel($status) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>پنل مدیریت | هنرستان نیکان کاوه</title>
+    <title>Ù¾Ù†Ù„ Ù…Ø¯ÛŒØ±ÛŒØª | Ù‡Ù†Ø±Ø³ØªØ§Ù† Ù†ÛŒÚ©Ø§Ù† Ú©Ø§ÙˆÙ‡</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
@@ -54,7 +48,7 @@ function statusLabel($status) {
         .group { margin-bottom: 4px; }
         .group summary { list-style: none; }
         .group summary::-webkit-details-marker { display: none; }
-        .group summary::after { content: "‹"; margin-right: auto; font-size: 17px; }
+        .group summary::after { content: "â€¹"; margin-right: auto; font-size: 17px; }
         .group[open] summary::after { transform: rotate(-90deg); }
         .submenu { padding-right: 17px; margin: 3px 0 7px; }
         .submenu .link { font-size: 11px; padding: 9px 12px; color: #e4d6d8; border-right: 2px solid #a78389; border-radius: 0 5px 5px 0; }
@@ -99,63 +93,63 @@ function statusLabel($status) {
 <header class="head">
     <div class="brand">
         <div class="logo"><i class="fa-solid fa-graduation-cap"></i></div>
-        <div class="brandname">هنرستان نیکان کاوه بناب<small>سامانه مدیریت آموزشی</small></div>
+        <div class="brandname">Ù‡Ù†Ø±Ø³ØªØ§Ù† Ù†ÛŒÚ©Ø§Ù† Ú©Ø§ÙˆÙ‡ Ø¨Ù†Ø§Ø¨<small>Ø³Ø§Ù…Ø§Ù†Ù‡ Ù…Ø¯ÛŒØ±ÛŒØª Ø¢Ù…ÙˆØ²Ø´ÛŒ</small></div>
     </div>
     <div class="profile">
         <div class="avatar"><i class="fa-solid fa-user"></i></div>
-        <span><?= htmlspecialchars($_SESSION['user_name'] ?? 'مدیر') ?><br><small>مدیر کل</small></span>
+        <span><?= htmlspecialchars($_SESSION['user_name'] ?? 'Ù…Ø¯ÛŒØ±') ?><br><small>Ù…Ø¯ÛŒØ± Ú©Ù„</small></span>
     </div>
 </header>
 
 <aside class="sidebar">
-    <div class="sidetitle">صفحات اصلی</div>
-    <a href="panel.php" class="link active"><i class="fa-solid fa-house"></i><span class="text">داشبورد</span></a>
+    <div class="sidetitle">ØµÙØ­Ø§Øª Ø§ØµÙ„ÛŒ</div>
+    <a href="panel.php" class="link active"><i class="fa-solid fa-house"></i><span class="text">Ø¯Ø§Ø´Ø¨ÙˆØ±Ø¯</span></a>
     <div class="divider"></div>
-    <div class="sidetitle">کاربران و امنیت</div>
-    <a href="users.php" class="link"><i class="fa-solid fa-users"></i><span class="text">مدیریت کاربران</span></a>
-    <a href="roles.php" class="link"><i class="fa-solid fa-user-shield"></i><span class="text">نقش‌ها و دسترسی‌ها</span></a>
+    <div class="sidetitle">Ú©Ø§Ø±Ø¨Ø±Ø§Ù† Ùˆ Ø§Ù…Ù†ÛŒØª</div>
+    <a href="users.php" class="link"><i class="fa-solid fa-users"></i><span class="text">Ù…Ø¯ÛŒØ±ÛŒØª Ú©Ø§Ø±Ø¨Ø±Ø§Ù†</span></a>
+    <a href="roles.php" class="link"><i class="fa-solid fa-user-shield"></i><span class="text">Ù†Ù‚Ø´â€ŒÙ‡Ø§ Ùˆ Ø¯Ø³ØªØ±Ø³ÛŒâ€ŒÙ‡Ø§</span></a>
     <div class="divider"></div>
-    <div class="sidetitle">مدیریت آموزشی</div>
+    <div class="sidetitle">Ù…Ø¯ÛŒØ±ÛŒØª Ø¢Ù…ÙˆØ²Ø´ÛŒ</div>
     <details class="group">
-        <summary><i class="fa-solid fa-graduation-cap"></i>مدیریت آموزشی</summary>
+        <summary><i class="fa-solid fa-graduation-cap"></i>Ù…Ø¯ÛŒØ±ÛŒØª Ø¢Ù…ÙˆØ²Ø´ÛŒ</summary>
         <div class="submenu">
-            <a href="students.php" class="link"><i class="fa-solid fa-user-graduate"></i> دانش‌آموزان</a>
-            <a href="teachers.php" class="link"><i class="fa-solid fa-chalkboard-user"></i> معلمان</a>
-            <a href="classes.php" class="link"><i class="fa-solid fa-school"></i> کلاس‌ها</a>
-            <a href="subjects.php" class="link"><i class="fa-solid fa-book"></i> دروس</a>
-            <a href="grades.php" class="link"><i class="fa-solid fa-star"></i> نمرات</a>
-            <a href="years.php" class="link"><i class="fa-solid fa-calendar-days"></i> سال تحصیلی</a>
+            <a href="students.php" class="link"><i class="fa-solid fa-user-graduate"></i> Ø¯Ø§Ù†Ø´â€ŒØ¢Ù…ÙˆØ²Ø§Ù†</a>
+            <a href="teachers.php" class="link"><i class="fa-solid fa-chalkboard-user"></i> Ù…Ø¹Ù„Ù…Ø§Ù†</a>
+            <a href="classes.php" class="link"><i class="fa-solid fa-school"></i> Ú©Ù„Ø§Ø³â€ŒÙ‡Ø§</a>
+            <a href="subjects.php" class="link"><i class="fa-solid fa-book"></i> Ø¯Ø±ÙˆØ³</a>
+            <a href="grades.php" class="link"><i class="fa-solid fa-star"></i> Ù†Ù…Ø±Ø§Øª</a>
+            <a href="years.php" class="link"><i class="fa-solid fa-calendar-days"></i> Ø³Ø§Ù„ ØªØ­ØµÛŒÙ„ÛŒ</a>
         </div>
     </details>
     <div class="divider"></div>
-    <div class="sidetitle">محتوا و فعالیت‌ها</div>
-    <a href="news.php" class="link"><i class="fa-solid fa-bullhorn"></i><span class="text">اخبار و اطلاعیه‌ها</span></a>
-    <a href="projects.php" class="link"><i class="fa-solid fa-diagram-project"></i><span class="text">پروژه‌ها</span></a>
-    <a href="articles.php" class="link"><i class="fa-solid fa-newspaper"></i><span class="text">مقالات</span></a>
-    <a href="files.php" class="link"><i class="fa-solid fa-folder-open"></i><span class="text">مدیریت فایل‌ها</span></a>
+    <div class="sidetitle">Ù…Ø­ØªÙˆØ§ Ùˆ ÙØ¹Ø§Ù„ÛŒØªâ€ŒÙ‡Ø§</div>
+    <a href="news.php" class="link"><i class="fa-solid fa-bullhorn"></i><span class="text">Ø§Ø®Ø¨Ø§Ø± Ùˆ Ø§Ø·Ù„Ø§Ø¹ÛŒÙ‡â€ŒÙ‡Ø§</span></a>
+    <a href="../../soon.html" class="link"><i class="fa-solid fa-diagram-project"></i><span class="text">Ù¾Ø±ÙˆÚ˜Ù‡â€ŒÙ‡Ø§</span></a>
+    <a href="articles.php" class="link"><i class="fa-solid fa-newspaper"></i><span class="text">Ù…Ù‚Ø§Ù„Ø§Øª</span></a>
+    <a href="../../soon.html" class="link"><i class="fa-solid fa-folder-open"></i><span class="text">Ù…Ø¯ÛŒØ±ÛŒØª ÙØ§ÛŒÙ„â€ŒÙ‡Ø§</span></a>
     <div class="divider"></div>
-    <a href="settings.php" class="link"><i class="fa-solid fa-gear"></i><span class="text">تنظیمات سامانه</span></a>
-    <a href="../logout.php" class="link" style="color: #ffb3b3;"><i class="fa-solid fa-right-from-bracket"></i><span class="text">خروج از حساب</span></a>
+    <a href="../../soon.html" class="link"><i class="fa-solid fa-gear"></i><span class="text">ØªÙ†Ø¸ÛŒÙ…Ø§Øª Ø³Ø§Ù…Ø§Ù†Ù‡</span></a>
+    <a href="../../logout.php" class="link" style="color: #ffb3b3;"><i class="fa-solid fa-right-from-bracket"></i><span class="text">Ø®Ø±ÙˆØ¬ Ø§Ø² Ø­Ø³Ø§Ø¨</span></a>
 </aside>
 
 <main class="main">
     <div class="pagehead">
-        <div><h1>سلام <?= htmlspecialchars($_SESSION['user_name'] ?? 'مدیر') ?></h1><p>به پنل مدیریت هنرستان نیکان خوش آمدید.</p></div>
-        <div><i class="fa-solid fa-calendar-days"></i> <span>سال تحصیلی ۱۴۰۵ - ۱۴۰۶</span></div>
+        <div><h1>Ø³Ù„Ø§Ù… <?= htmlspecialchars($_SESSION['user_name'] ?? 'Ù…Ø¯ÛŒØ±') ?></h1><p>Ø¨Ù‡ Ù¾Ù†Ù„ Ù…Ø¯ÛŒØ±ÛŒØª Ù‡Ù†Ø±Ø³ØªØ§Ù† Ù†ÛŒÚ©Ø§Ù† Ø®ÙˆØ´ Ø¢Ù…Ø¯ÛŒØ¯.</p></div>
+        <div><i class="fa-solid fa-calendar-days"></i> <span>Ø³Ø§Ù„ ØªØ­ØµÛŒÙ„ÛŒ Û±Û´Û°Ûµ - Û±Û´Û°Û¶</span></div>
     </div>
 
     <div class="stats">
-        <div class="card"><div class="number"><?= $totalUsers ?></div><div class="label">کاربران</div></div>
-        <div class="card"><div class="number"><?= $activeUsers ?></div><div class="label">کاربران فعال</div></div>
-        <div class="card"><div class="number"><?= $totalSchools ?></div><div class="label">مدارس</div></div>
-        <div class="card"><div class="number"><?= $totalRoles ?></div><div class="label">نقش‌ها</div></div>
+        <div class="card"><div class="number"><?= $totalUsers ?></div><div class="label">Ú©Ø§Ø±Ø¨Ø±Ø§Ù†</div></div>
+        <div class="card"><div class="number"><?= $activeUsers ?></div><div class="label">Ú©Ø§Ø±Ø¨Ø±Ø§Ù† ÙØ¹Ø§Ù„</div></div>
+        <div class="card"><div class="number"><?= $totalSchools ?></div><div class="label">Ù…Ø¯Ø§Ø±Ø³</div></div>
+        <div class="card"><div class="number"><?= $totalRoles ?></div><div class="label">Ù†Ù‚Ø´â€ŒÙ‡Ø§</div></div>
     </div>
 
     <div class="panel">
-        <div class="title"><i class="fa-solid fa-clock-rotate-left"></i> آخرین کاربران ثبت‌نام شده</div>
+        <div class="title"><i class="fa-solid fa-clock-rotate-left"></i> Ø¢Ø®Ø±ÛŒÙ† Ú©Ø§Ø±Ø¨Ø±Ø§Ù† Ø«Ø¨Øªâ€ŒÙ†Ø§Ù… Ø´Ø¯Ù‡</div>
         <div class="tablewrap">
             <table>
-                <tr><th>#</th><th>نام</th><th>ایمیل</th><th>نقش</th><th>وضعیت</th></tr>
+                <tr><th>#</th><th>Ù†Ø§Ù…</th><th>Ø§ÛŒÙ…ÛŒÙ„</th><th>Ù†Ù‚Ø´</th><th>ÙˆØ¶Ø¹ÛŒØª</th></tr>
                 <?php if (count($recentUsers) > 0): ?>
                     <?php $i = 1; foreach ($recentUsers as $u): $st = statusLabel($u['status']); ?>
                         <tr>
@@ -167,7 +161,7 @@ function statusLabel($status) {
                         </tr>
                     <?php endforeach; ?>
                 <?php else: ?>
-                    <tr><td colspan="5" style="text-align:center;">کاربری یافت نشد.</td></tr>
+                    <tr><td colspan="5" style="text-align:center;">Ú©Ø§Ø±Ø¨Ø±ÛŒ ÛŒØ§ÙØª Ù†Ø´Ø¯.</td></tr>
                 <?php endif; ?>
             </table>
         </div>
@@ -175,3 +169,4 @@ function statusLabel($status) {
 </main>
 </body>
 </html>
+
