@@ -15,9 +15,16 @@ $stmt = $conn->prepare("SELECT u.role_id, r.name AS role_name
 $stmt->execute([':id' => $_SESSION['user_id']]);
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-$is_admin = $user && ((int) $user['role_id'] === 1 || $user['role_name'] === 'مدیر');
+$roleName = trim((string) ($user['role_name'] ?? ''));
+$isAdmin = ((int) ($user['role_id'] ?? 0) === 1);
+if ($roleName !== '') {
+    $lower = function_exists('mb_strtolower') ? mb_strtolower($roleName, 'UTF-8') : strtolower($roleName);
+    if (strpos($roleName, 'مدیر') !== false || strpos($lower, 'admin') !== false) {
+        $isAdmin = true;
+    }
+}
 
-if ($is_admin) {
+if ($isAdmin) {
     header('Location: assets/Admin/panel.php');
 } else {
     header('Location: student/panel.php');

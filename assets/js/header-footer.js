@@ -42,8 +42,10 @@ function buildHeaderGuest(basePath) {
 
 
 // ===== هدر (لاگین‌شده: آواتار + اسم + ایمیل + دکمه خروج) =====
-function buildHeaderUser(name, email, basePath) {
+function buildHeaderUser(name, email, basePath, panelUrl, panelTitle) {
   var initial = (name || '?').trim().charAt(0).toUpperCase();
+  var safePanelUrl = panelUrl || (basePath + 'student/panel.php');
+  var safePanelTitle = panelTitle || 'پنل کاربری';
 
   return `
 <header class="header">
@@ -68,7 +70,7 @@ function buildHeaderUser(name, email, basePath) {
     </ul>
 
     <div class="user-area">
-      <a href="${basePath}student/panel.php" class="user-box" title="پنل دانش‌آموز">
+      <a href="${safePanelUrl}" class="user-box" title="${safePanelTitle}">
         <span class="avatar">${initial}</span>
         <span class="user-info">
           <span class="user-name">${name || 'کاربر'}</span>
@@ -126,7 +128,9 @@ function renderHeaderAndFooter() {
     .then(function (res) { return res.json(); })
     .then(function (data) {
       if (data.logged_in) {
-        document.getElementById("header").innerHTML = buildHeaderUser(data.name, data.email, basePath);
+        var panelUrl = basePath + (data.panel_url || 'student/panel.php');
+        var panelTitle = data.is_admin ? 'پنل مدیریت' : 'پنل دانش‌آموز';
+        document.getElementById("header").innerHTML = buildHeaderUser(data.name, data.email, basePath, panelUrl, panelTitle);
       }
       var page = location.pathname.split("/").pop();
       if (page === "") page = "index.php";

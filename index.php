@@ -1,4 +1,5 @@
 <?php
+session_start();
 require_once 'assets/Admin/config.php';
 
 $latestNews = $conn->query("SELECT id, title, content, published_at 
@@ -10,6 +11,26 @@ $announcements = $conn->query("SELECT id, title, published_at
                                FROM news 
                                ORDER BY published_at DESC, id DESC 
                                LIMIT 3")->fetchAll(PDO::FETCH_ASSOC);
+
+$isAdminUser = false;
+if (isset($_SESSION['user_id'])) {
+    $uid = (int) $_SESSION['user_id'];
+    $stmtRole = $conn->prepare("SELECT u.role_id, r.name AS role_name FROM users u LEFT JOIN roles r ON r.id = u.role_id WHERE u.id = :id LIMIT 1");
+    $stmtRole->execute([':id' => $uid]);
+    $ur = $stmtRole->fetch(PDO::FETCH_ASSOC);
+    if ($ur) {
+        $roleName = trim((string) ($ur['role_name'] ?? ''));
+        $isAdminUser = ((int) ($ur['role_id'] ?? 0) === 1);
+        if ($roleName !== '') {
+            $lower = function_exists('mb_strtolower') ? mb_strtolower($roleName, 'UTF-8') : strtolower($roleName);
+            if (strpos($roleName, 'مدیر') !== false || strpos($lower, 'admin') !== false) {
+                $isAdminUser = true;
+            }
+        }
+        $_SESSION['user_role_id'] = $ur['role_id'] ?? null;
+        $_SESSION['user_role_name'] = $roleName;
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
@@ -104,6 +125,9 @@ $announcements = $conn->query("SELECT id, title, published_at
           <a href="soon.html" class="item"><img src="./assets/img/icons/moshavere.svg" alt="">مشاوره تحصیلی</a>
           <a href="soon.html" class="item"><img src="./assets/img/icons/card.svg" alt="">پرداخت شهریه</a>
           <a href="profile.php" class="item"><img src="./assets/img/icons/user.svg" alt="">پروفایل کاربری</a>
+<?php if (!empty($isAdminUser)): ?>
+          <a href="assets/Admin/panel.php" class="item"><img src="./assets/img/icons/school.svg" alt="">پنل مدیریت</a>
+<?php endif; ?>
           <a href="soon.html" class="item"><img src="./assets/img/icons/download.svg" alt="">دانلود فایل‌ها</a>
           <a href="faq.html" class="item"><img src="./assets/img/icons/soal.svg" alt="">سوالات متداول</a>
           <a href="about.html#contact" class="item"><img src="./assets/img/icons/mail.svg" alt="">ارتباط با مدیر</a>
