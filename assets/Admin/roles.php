@@ -15,7 +15,7 @@ $totalUsersWithRole = $conn->query("SELECT COUNT(*) FROM users WHERE role_id IS 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ù†Ù‚Ø´â€ŒÙ‡Ø§ Ùˆ Ø¯Ø³ØªØ±Ø³ÛŒâ€ŒÙ‡Ø§ | Ù‡Ù†Ø±Ø³ØªØ§Ù† Ù†ÛŒÚ©Ø§Ù† Ú©Ø§ÙˆÙ‡</title>
+    <title>نقش‌ها و دسترسی‌ها | هنرستان نیکان کاوه</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
@@ -36,7 +36,7 @@ $totalUsersWithRole = $conn->query("SELECT COUNT(*) FROM users WHERE role_id IS 
         .group { margin-bottom: 4px; }
         .group summary { list-style: none; }
         .group summary::-webkit-details-marker { display: none; }
-        .group summary::after { content: "â€¹"; margin-right: auto; font-size: 17px; }
+        .group summary::after { content: "‹"; margin-right: auto; font-size: 17px; }
         .group[open] summary::after { transform: rotate(-90deg); }
         .submenu { padding-right: 17px; margin: 3px 0 7px; }
         .submenu .link { font-size: 11px; padding: 9px 12px; color: #e4d6d8; border-right: 2px solid #a78389; border-radius: 0 5px 5px 0; }
@@ -79,85 +79,85 @@ $totalUsersWithRole = $conn->query("SELECT COUNT(*) FROM users WHERE role_id IS 
 <body>
 
 <header class="head">
-    <div class="brand"><div class="logo"><i class="fa-solid fa-graduation-cap"></i></div><div class="brandname">Ù‡Ù†Ø±Ø³ØªØ§Ù† Ù†ÛŒÚ©Ø§Ù† Ú©Ø§ÙˆÙ‡ Ø¨Ù†Ø§Ø¨<small>Ø³Ø§Ù…Ø§Ù†Ù‡ Ù…Ø¯ÛŒØ±ÛŒØª Ø¢Ù…ÙˆØ²Ø´ÛŒ</small></div></div>
-    <div class="profile"><div class="avatar"><i class="fa-solid fa-user"></i></div><span><?= htmlspecialchars($_SESSION['user_name'] ?? 'Ù…Ø¯ÛŒØ±') ?><br><small>Ù…Ø¯ÛŒØ± Ú©Ù„</small></span></div>
+    <div class="brand"><div class="logo"><i class="fa-solid fa-graduation-cap"></i></div><div class="brandname">هنرستان نیکان کاوه بناب<small>سامانه مدیریت آموزشی</small></div></div>
+    <div class="profile"><div class="avatar"><i class="fa-solid fa-user"></i></div><span><?= htmlspecialchars($_SESSION['user_name'] ?? 'مدیر') ?><br><small>مدیر کل</small></span></div>
 </header>
 
 <aside class="sidebar">
-    <div class="sidetitle">ØµÙØ­Ø§Øª Ø§ØµÙ„ÛŒ</div>
-    <a href="panel.php" class="link"><i class="fa-solid fa-house"></i><span class="text">Ø¯Ø§Ø´Ø¨ÙˆØ±Ø¯</span></a>
+    <div class="sidetitle">صفحات اصلی</div>
+    <a href="panel.php" class="link"><i class="fa-solid fa-house"></i><span class="text">داشبورد</span></a>
     <div class="divider"></div>
-    <div class="sidetitle">Ú©Ø§Ø±Ø¨Ø±Ø§Ù† Ùˆ Ø§Ù…Ù†ÛŒØª</div>
-    <a href="users.php" class="link"><i class="fa-solid fa-users"></i><span class="text">Ù…Ø¯ÛŒØ±ÛŒØª Ú©Ø§Ø±Ø¨Ø±Ø§Ù†</span></a>
-    <a href="roles.php" class="link active"><i class="fa-solid fa-user-shield"></i><span class="text">Ù†Ù‚Ø´â€ŒÙ‡Ø§</span></a>
+    <div class="sidetitle">کاربران و امنیت</div>
+    <a href="users.php" class="link"><i class="fa-solid fa-users"></i><span class="text">مدیریت کاربران</span></a>
+    <a href="roles.php" class="link active"><i class="fa-solid fa-user-shield"></i><span class="text">نقش‌ها</span></a>
     <div class="divider"></div>
-    <div class="sidetitle">Ù…Ø¯ÛŒØ±ÛŒØª Ø¢Ù…ÙˆØ²Ø´ÛŒ</div>
+    <div class="sidetitle">مدیریت آموزشی</div>
     <details class="group">
-        <summary><i class="fa-solid fa-graduation-cap"></i>Ù…Ø¯ÛŒØ±ÛŒØª Ø¢Ù…ÙˆØ²Ø´ÛŒ</summary>
+        <summary><i class="fa-solid fa-graduation-cap"></i>مدیریت آموزشی</summary>
         <div class="submenu">
-            <a href="students.php" class="link"><i class="fa-solid fa-user-graduate"></i> Ø¯Ø§Ù†Ø´â€ŒØ¢Ù…ÙˆØ²Ø§Ù†</a>
-            <a href="teachers.php" class="link"><i class="fa-solid fa-chalkboard-user"></i> Ù…Ø¹Ù„Ù…Ø§Ù†</a>
-            <a href="classes.php" class="link"><i class="fa-solid fa-school"></i> Ú©Ù„Ø§Ø³â€ŒÙ‡Ø§</a>
-            <a href="subjects.php" class="link"><i class="fa-solid fa-book"></i> Ø¯Ø±ÙˆØ³</a>
-            <a href="grades.php" class="link"><i class="fa-solid fa-star"></i> Ù†Ù…Ø±Ø§Øª</a>
-            <a href="years.php" class="link"><i class="fa-solid fa-calendar-days"></i> Ø³Ø§Ù„ ØªØ­ØµÛŒÙ„ÛŒ</a>
+            <a href="students.php" class="link"><i class="fa-solid fa-user-graduate"></i> دانش‌آموزان</a>
+            <a href="teachers.php" class="link"><i class="fa-solid fa-chalkboard-user"></i> معلمان</a>
+            <a href="classes.php" class="link"><i class="fa-solid fa-school"></i> کلاس‌ها</a>
+            <a href="subjects.php" class="link"><i class="fa-solid fa-book"></i> دروس</a>
+            <a href="grades.php" class="link"><i class="fa-solid fa-star"></i> نمرات</a>
+            <a href="years.php" class="link"><i class="fa-solid fa-calendar-days"></i> سال تحصیلی</a>
         </div>
     </details>
     <div class="divider"></div>
-    <div class="sidetitle">Ù…Ø­ØªÙˆØ§ Ùˆ ÙØ¹Ø§Ù„ÛŒØªâ€ŒÙ‡Ø§</div>
-    <a href="news.php" class="link"><i class="fa-solid fa-bullhorn"></i><span class="text">Ø§Ø®Ø¨Ø§Ø± Ùˆ Ø§Ø·Ù„Ø§Ø¹ÛŒÙ‡â€ŒÙ‡Ø§</span></a>
-    <a href="../../soon.html" class="link"><i class="fa-solid fa-diagram-project"></i><span class="text">Ù¾Ø±ÙˆÚ˜Ù‡â€ŒÙ‡Ø§</span></a>
-    <a href="articles.php" class="link"><i class="fa-solid fa-newspaper"></i><span class="text">Ù…Ù‚Ø§Ù„Ø§Øª</span></a>
-    <a href="../../soon.html" class="link"><i class="fa-solid fa-folder-open"></i><span class="text">Ù…Ø¯ÛŒØ±ÛŒØª ÙØ§ÛŒÙ„â€ŒÙ‡Ø§</span></a>
+    <div class="sidetitle">محتوا و فعالیت‌ها</div>
+    <a href="news.php" class="link"><i class="fa-solid fa-bullhorn"></i><span class="text">اخبار و اطلاعیه‌ها</span></a>
+    <a href="../../soon.html" class="link"><i class="fa-solid fa-diagram-project"></i><span class="text">پروژه‌ها</span></a>
+    <a href="articles.php" class="link"><i class="fa-solid fa-newspaper"></i><span class="text">مقالات</span></a>
+    <a href="../../soon.html" class="link"><i class="fa-solid fa-folder-open"></i><span class="text">مدیریت فایل‌ها</span></a>
     <div class="divider"></div>
-    <a href="../../soon.html" class="link"><i class="fa-solid fa-gear"></i><span class="text">ØªÙ†Ø¸ÛŒÙ…Ø§Øª Ø³Ø§Ù…Ø§Ù†Ù‡</span></a>
-    <a href="../../logout.php" class="link" style="color: #ffb3b3;"><i class="fa-solid fa-right-from-bracket"></i><span class="text">Ø®Ø±ÙˆØ¬ Ø§Ø² Ø­Ø³Ø§Ø¨</span></a>
+    <a href="../../soon.html" class="link"><i class="fa-solid fa-gear"></i><span class="text">تنظیمات سامانه</span></a>
+    <a href="../../logout.php" class="link" style="color: #ffb3b3;"><i class="fa-solid fa-right-from-bracket"></i><span class="text">خروج از حساب</span></a>
 </aside>
 
 <main class="main">
     <div class="pagehead">
-        <div><h1><i class="fa-solid fa-user-shield"></i> Ù†Ù‚Ø´â€ŒÙ‡Ø§ Ùˆ Ø¯Ø³ØªØ±Ø³ÛŒâ€ŒÙ‡Ø§</h1><p>ØªØ¹Ø±ÛŒÙ Ù†Ù‚Ø´â€ŒÙ‡Ø§ Ùˆ Ù…Ø´Ø®Øµ Ú©Ø±Ø¯Ù† Ø¯Ø³ØªØ±Ø³ÛŒ Ú©Ø§Ø±Ø¨Ø±Ø§Ù†.</p></div>
-        <a href="add_role.php" class="primary"><i class="fa-solid fa-plus"></i> Ø§ÙØ²ÙˆØ¯Ù† Ù†Ù‚Ø´</a>
+        <div><h1><i class="fa-solid fa-user-shield"></i> نقش‌ها و دسترسی‌ها</h1><p>تعریف نقش‌ها و مشخص کردن دسترسی کاربران.</p></div>
+        <a href="add_role.php" class="primary"><i class="fa-solid fa-plus"></i> افزودن نقش</a>
     </div>
 
     <?php if ($msg === 'deleted'): ?>
-        <div class="msg msg-success">Ù†Ù‚Ø´ Ø¨Ø§ Ù…ÙˆÙÙ‚ÛŒØª Ø­Ø°Ù Ø´Ø¯.</div>
+        <div class="msg msg-success">نقش با موفقیت حذف شد.</div>
     <?php elseif ($err === 'notfound'): ?>
-        <div class="msg msg-error">Ù†Ù‚Ø´ Ù…ÙˆØ±Ø¯ Ù†Ø¸Ø± ÛŒØ§ÙØª Ù†Ø´Ø¯.</div>
+        <div class="msg msg-error">نقش مورد نظر یافت نشد.</div>
     <?php elseif ($err === 'inuse'): ?>
-        <div class="msg msg-error">Ø§ÛŒÙ† Ù†Ù‚Ø´ Ø¨Ù‡ Ú©Ø§Ø±Ø¨Ø± ØªØ®ØµÛŒØµ Ø¯Ø§Ø¯Ù‡ Ø´Ø¯Ù‡ Ùˆ Ù‚Ø§Ø¨Ù„ Ø­Ø°Ù Ù†ÛŒØ³Øª. Ø§Ø¨ØªØ¯Ø§ Ú©Ø§Ø±Ø¨Ø±Ø§Ù† Ø§ÛŒÙ† Ù†Ù‚Ø´ Ø±Ø§ ØªØºÛŒÛŒØ± Ø¯Ù‡ÛŒØ¯ ÛŒØ§ Ø­Ø°Ù Ú©Ù†ÛŒØ¯.</div>
+        <div class="msg msg-error">این نقش به کاربر تخصیص داده شده و قابل حذف نیست. ابتدا کاربران این نقش را تغییر دهید یا حذف کنید.</div>
     <?php elseif ($err === 'db'): ?>
-        <div class="msg msg-error">Ø®Ø·Ø§ Ø¯Ø± Ø­Ø°Ù Ù†Ù‚Ø´. Ù„Ø·ÙØ§Ù‹ Ø¨Ø§ Ù…Ø¯ÛŒØ± Ø³ÛŒØ³ØªÙ… ØªÙ…Ø§Ø³ Ø¨Ú¯ÛŒØ±ÛŒØ¯.</div>
+        <div class="msg msg-error">خطا در حذف نقش. لطفاً با مدیر سیستم تماس بگیرید.</div>
     <?php endif; ?>
 
     <div class="stats">
-        <div class="card"><div class="number"><?= $totalRoles ?></div><div class="label">ØªØ¹Ø¯Ø§Ø¯ Ú©Ù„ Ù†Ù‚Ø´â€ŒÙ‡Ø§</div></div>
-        <div class="card"><div class="number"><?= $totalUsersWithRole ?></div><div class="label">Ú©Ø§Ø±Ø¨Ø±Ø§Ù† Ø¯Ø§Ø±Ø§ÛŒ Ù†Ù‚Ø´</div></div>
+        <div class="card"><div class="number"><?= $totalRoles ?></div><div class="label">تعداد کل نقش‌ها</div></div>
+        <div class="card"><div class="number"><?= $totalUsersWithRole ?></div><div class="label">کاربران دارای نقش</div></div>
     </div>
 
     <div class="panel">
-        <div class="title">ÙÙ‡Ø±Ø³Øª Ù†Ù‚Ø´â€ŒÙ‡Ø§</div>
+        <div class="title">فهرست نقش‌ها</div>
         <div class="tablewrap">
             <table>
-                <tr><th>#</th><th>Ù†Ø§Ù… Ù†Ù‚Ø´</th><th>ØªÙˆØ¶ÛŒØ­Ø§Øª</th><th>ØªØ¹Ø¯Ø§Ø¯ Ú©Ø§Ø±Ø¨Ø±Ø§Ù†</th><th>ÙˆØ¶Ø¹ÛŒØª</th><th>Ø¹Ù…Ù„ÛŒØ§Øª</th></tr>
+                <tr><th>#</th><th>نام نقش</th><th>توضیحات</th><th>تعداد کاربران</th><th>وضعیت</th><th>عملیات</th></tr>
                 <?php if (count($roles) > 0): ?>
                     <?php $i = 1; foreach ($roles as $r): ?>
                         <tr>
                             <td><?= $i++ ?></td>
                             <td><?= htmlspecialchars($r['name']) ?></td>
                             <td><?= htmlspecialchars($r['description'] ?? '-') ?></td>
-                            <td><span class="status"><?= $r['user_count'] ?> Ú©Ø§Ø±Ø¨Ø±</span></td>
-                            <td><span class="status">ÙØ¹Ø§Ù„</span></td>
+                            <td><span class="status"><?= $r['user_count'] ?> کاربر</span></td>
+                            <td><span class="status">فعال</span></td>
                             <td>
                                 <div class="actions">
-                                    <a href="edit_role.php?id=<?= $r['id'] ?>" class="btn-sm btn-edit"><i class="fa-solid fa-pen"></i> ÙˆÛŒØ±Ø§ÛŒØ´</a>
-                                    <a href="delete_role.php?id=<?= $r['id'] ?>" class="btn-sm btn-delete" onclick="return confirm('Ø¢ÛŒØ§ Ø§Ø² Ø­Ø°Ù Ø§ÛŒÙ† Ù†Ù‚Ø´ Ù…Ø·Ù…Ø¦Ù† Ù‡Ø³ØªÛŒØ¯ØŸ');"><i class="fa-solid fa-trash"></i> Ø­Ø°Ù</a>
+                                    <a href="edit_role.php?id=<?= $r['id'] ?>" class="btn-sm btn-edit"><i class="fa-solid fa-pen"></i> ویرایش</a>
+                                    <a href="delete_role.php?id=<?= $r['id'] ?>" class="btn-sm btn-delete" onclick="return confirm('آیا از حذف این نقش مطمئن هستید؟');"><i class="fa-solid fa-trash"></i> حذف</a>
                                 </div>
                             </td>
                         </tr>
                     <?php endforeach; ?>
                 <?php else: ?>
-                    <tr><td colspan="6" style="text-align:center;">Ù‡ÛŒÚ† Ù†Ù‚Ø´ÛŒ Ø«Ø¨Øª Ù†Ø´Ø¯Ù‡ Ø§Ø³Øª.</td></tr>
+                    <tr><td colspan="6" style="text-align:center;">هیچ نقشی ثبت نشده است.</td></tr>
                 <?php endif; ?>
             </table>
         </div>
@@ -165,4 +165,3 @@ $totalUsersWithRole = $conn->query("SELECT COUNT(*) FROM users WHERE role_id IS 
 </main>
 </body>
 </html>
-

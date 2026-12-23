@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $published_at = $_POST['published_at'] ?? date('Y-m-d H:i:s');
 
     if ($school_id === '' || $title === '') {
-        $error = 'Ù„Ø·ÙØ§Ù‹ Ù…Ø¯Ø±Ø³Ù‡ Ùˆ Ø¹Ù†ÙˆØ§Ù† Ø®Ø¨Ø± Ø±Ø§ ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯.';
+        $error = 'لطفاً مدرسه و عنوان خبر را وارد کنید.';
     } else {
         try {
             $stmt = $conn->prepare("INSERT INTO news (school_id, title, content, published_at) 
@@ -23,10 +23,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':content' => $content ?: null,
                 ':published_at' => $published_at ?: null,
             ]);
-            $message = 'Ø®Ø¨Ø± Ø¨Ø§ Ù…ÙˆÙÙ‚ÛŒØª Ø«Ø¨Øª Ø´Ø¯.';
+            $message = 'خبر با موفقیت ثبت شد.';
             $_POST = [];
         } catch (PDOException $e) {
-            $error = 'Ø®Ø·Ø§ Ø¯Ø± Ø«Ø¨Øª: ' . $e->getMessage();
+            $error = 'خطا در ثبت: ' . $e->getMessage();
         }
     }
 }
@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ø«Ø¨Øª Ø®Ø¨Ø± Ø¬Ø¯ÛŒØ¯ | Ù‡Ù†Ø±Ø³ØªØ§Ù† Ù†ÛŒÚ©Ø§Ù† Ú©Ø§ÙˆÙ‡</title>
+    <title>ثبت خبر جدید | هنرستان نیکان کاوه</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .group { margin-bottom: 4px; }
         .group summary { list-style: none; }
         .group summary::-webkit-details-marker { display: none; }
-        .group summary::after { content: "â€¹"; margin-right: auto; font-size: 17px; }
+        .group summary::after { content: "‹"; margin-right: auto; font-size: 17px; }
         .group[open] summary::after { transform: rotate(-90deg); }
         .submenu { padding-right: 17px; margin: 3px 0 7px; }
         .submenu .link { font-size: 11px; padding: 9px 12px; color: #e4d6d8; border-right: 2px solid #a78389; border-radius: 0 5px 5px 0; }
@@ -90,45 +90,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
 
 <header class="head">
-    <div class="brand"><div class="logo"><i class="fa-solid fa-graduation-cap"></i></div><div class="brandname">Ù‡Ù†Ø±Ø³ØªØ§Ù† Ù†ÛŒÚ©Ø§Ù† Ú©Ø§ÙˆÙ‡ Ø¨Ù†Ø§Ø¨<small>Ø³Ø§Ù…Ø§Ù†Ù‡ Ù…Ø¯ÛŒØ±ÛŒØª Ø¢Ù…ÙˆØ²Ø´ÛŒ</small></div></div>
-    <div class="profile"><div class="avatar"><i class="fa-solid fa-user"></i></div><span><?= htmlspecialchars($_SESSION['user_name'] ?? 'Ù…Ø¯ÛŒØ±') ?><br><small>Ù…Ø¯ÛŒØ± Ú©Ù„</small></span></div>
+    <div class="brand"><div class="logo"><i class="fa-solid fa-graduation-cap"></i></div><div class="brandname">هنرستان نیکان کاوه بناب<small>سامانه مدیریت آموزشی</small></div></div>
+    <div class="profile"><div class="avatar"><i class="fa-solid fa-user"></i></div><span><?= htmlspecialchars($_SESSION['user_name'] ?? 'مدیر') ?><br><small>مدیر کل</small></span></div>
 </header>
 
 <aside class="sidebar">
-    <div class="sidetitle">ØµÙØ­Ø§Øª Ø§ØµÙ„ÛŒ</div>
-    <a href="panel.php" class="link"><i class="fa-solid fa-house"></i><span class="text">Ø¯Ø§Ø´Ø¨ÙˆØ±Ø¯</span></a>
+    <div class="sidetitle">صفحات اصلی</div>
+    <a href="panel.php" class="link"><i class="fa-solid fa-house"></i><span class="text">داشبورد</span></a>
     <div class="divider"></div>
-    <div class="sidetitle">Ú©Ø§Ø±Ø¨Ø±Ø§Ù† Ùˆ Ø§Ù…Ù†ÛŒØª</div>
-    <a href="users.php" class="link"><i class="fa-solid fa-users"></i><span class="text">Ù…Ø¯ÛŒØ±ÛŒØª Ú©Ø§Ø±Ø¨Ø±Ø§Ù†</span></a>
-    <a href="roles.php" class="link"><i class="fa-solid fa-user-shield"></i><span class="text">Ù†Ù‚Ø´â€ŒÙ‡Ø§</span></a>
+    <div class="sidetitle">کاربران و امنیت</div>
+    <a href="users.php" class="link"><i class="fa-solid fa-users"></i><span class="text">مدیریت کاربران</span></a>
+    <a href="roles.php" class="link"><i class="fa-solid fa-user-shield"></i><span class="text">نقش‌ها</span></a>
     <div class="divider"></div>
-    <div class="sidetitle">Ù…Ø¯ÛŒØ±ÛŒØª Ø¢Ù…ÙˆØ²Ø´ÛŒ</div>
+    <div class="sidetitle">مدیریت آموزشی</div>
     <details class="group">
-        <summary><i class="fa-solid fa-graduation-cap"></i>Ù…Ø¯ÛŒØ±ÛŒØª Ø¢Ù…ÙˆØ²Ø´ÛŒ</summary>
+        <summary><i class="fa-solid fa-graduation-cap"></i>مدیریت آموزشی</summary>
         <div class="submenu">
-            <a href="students.php" class="link"><i class="fa-solid fa-user-graduate"></i> Ø¯Ø§Ù†Ø´â€ŒØ¢Ù…ÙˆØ²Ø§Ù†</a>
-            <a href="teachers.php" class="link"><i class="fa-solid fa-chalkboard-user"></i> Ù…Ø¹Ù„Ù…Ø§Ù†</a>
-            <a href="classes.php" class="link"><i class="fa-solid fa-school"></i> Ú©Ù„Ø§Ø³â€ŒÙ‡Ø§</a>
-            <a href="subjects.php" class="link"><i class="fa-solid fa-book"></i> Ø¯Ø±ÙˆØ³</a>
-            <a href="grades.php" class="link"><i class="fa-solid fa-star"></i> Ù†Ù…Ø±Ø§Øª</a>
-            <a href="years.php" class="link"><i class="fa-solid fa-calendar-days"></i> Ø³Ø§Ù„ ØªØ­ØµÛŒÙ„ÛŒ</a>
+            <a href="students.php" class="link"><i class="fa-solid fa-user-graduate"></i> دانش‌آموزان</a>
+            <a href="teachers.php" class="link"><i class="fa-solid fa-chalkboard-user"></i> معلمان</a>
+            <a href="classes.php" class="link"><i class="fa-solid fa-school"></i> کلاس‌ها</a>
+            <a href="subjects.php" class="link"><i class="fa-solid fa-book"></i> دروس</a>
+            <a href="grades.php" class="link"><i class="fa-solid fa-star"></i> نمرات</a>
+            <a href="years.php" class="link"><i class="fa-solid fa-calendar-days"></i> سال تحصیلی</a>
         </div>
     </details>
     <div class="divider"></div>
-    <div class="sidetitle">Ù…Ø­ØªÙˆØ§ Ùˆ ÙØ¹Ø§Ù„ÛŒØªâ€ŒÙ‡Ø§</div>
-    <a href="news.php" class="link active"><i class="fa-solid fa-bullhorn"></i><span class="text">Ø§Ø®Ø¨Ø§Ø± Ùˆ Ø§Ø·Ù„Ø§Ø¹ÛŒÙ‡â€ŒÙ‡Ø§</span></a>
-    <a href="../../soon.html" class="link"><i class="fa-solid fa-diagram-project"></i><span class="text">Ù¾Ø±ÙˆÚ˜Ù‡â€ŒÙ‡Ø§</span></a>
-    <a href="articles.php" class="link"><i class="fa-solid fa-newspaper"></i><span class="text">Ù…Ù‚Ø§Ù„Ø§Øª</span></a>
-    <a href="../../soon.html" class="link"><i class="fa-solid fa-folder-open"></i><span class="text">Ù…Ø¯ÛŒØ±ÛŒØª ÙØ§ÛŒÙ„â€ŒÙ‡Ø§</span></a>
+    <div class="sidetitle">محتوا و فعالیت‌ها</div>
+    <a href="news.php" class="link active"><i class="fa-solid fa-bullhorn"></i><span class="text">اخبار و اطلاعیه‌ها</span></a>
+    <a href="../../soon.html" class="link"><i class="fa-solid fa-diagram-project"></i><span class="text">پروژه‌ها</span></a>
+    <a href="articles.php" class="link"><i class="fa-solid fa-newspaper"></i><span class="text">مقالات</span></a>
+    <a href="../../soon.html" class="link"><i class="fa-solid fa-folder-open"></i><span class="text">مدیریت فایل‌ها</span></a>
     <div class="divider"></div>
-    <a href="../../soon.html" class="link"><i class="fa-solid fa-gear"></i><span class="text">ØªÙ†Ø¸ÛŒÙ…Ø§Øª Ø³Ø§Ù…Ø§Ù†Ù‡</span></a>
-    <a href="../../logout.php" class="link" style="color: #ffb3b3;"><i class="fa-solid fa-right-from-bracket"></i><span class="text">Ø®Ø±ÙˆØ¬ Ø§Ø² Ø­Ø³Ø§Ø¨</span></a>
+    <a href="../../soon.html" class="link"><i class="fa-solid fa-gear"></i><span class="text">تنظیمات سامانه</span></a>
+    <a href="../../logout.php" class="link" style="color: #ffb3b3;"><i class="fa-solid fa-right-from-bracket"></i><span class="text">خروج از حساب</span></a>
 </aside>
 
 <main class="main">
     <div class="pagehead">
-        <div><h1><i class="fa-solid fa-plus"></i> Ø«Ø¨Øª Ø®Ø¨Ø± Ø¬Ø¯ÛŒØ¯</h1><p>Ø§ÙØ²ÙˆØ¯Ù† Ø®Ø¨Ø± ÛŒØ§ Ø§Ø·Ù„Ø§Ø¹ÛŒÙ‡ Ø¬Ø¯ÛŒØ¯.</p></div>
-        <a href="news.php" style="text-decoration:none; padding:8px 12px; background:#f4eeee; color:var(--main); border-radius:5px;"><i class="fa-solid fa-arrow-right"></i> Ø¨Ø§Ø²Ú¯Ø´Øª</a>
+        <div><h1><i class="fa-solid fa-plus"></i> ثبت خبر جدید</h1><p>افزودن خبر یا اطلاعیه جدید.</p></div>
+        <a href="news.php" style="text-decoration:none; padding:8px 12px; background:#f4eeee; color:var(--main); border-radius:5px;"><i class="fa-solid fa-arrow-right"></i> بازگشت</a>
     </div>
 
     <div class="panel">
@@ -137,23 +137,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <form method="post" action="">
             <div class="formgrid">
-                <div class="field"><label>Ù…Ø¯Ø±Ø³Ù‡ *</label>
+                <div class="field"><label>مدرسه *</label>
                     <select name="school_id" required>
-                        <option value="">â€” Ø§Ù†ØªØ®Ø§Ø¨ Ù…Ø¯Ø±Ø³Ù‡ â€”</option>
+                        <option value="">— انتخاب مدرسه —</option>
                         <?php foreach ($schools as $s): ?>
                             <option value="<?= $s['id'] ?>" <?= ($_POST['school_id'] ?? '') == $s['id'] ? 'selected' : '' ?>><?= htmlspecialchars($s['name']) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
-                <div class="field"><label>Ø¹Ù†ÙˆØ§Ù† Ø®Ø¨Ø± *</label><input type="text" name="title" value="<?= htmlspecialchars($_POST['title'] ?? '') ?>" required></div>
-                <div class="field"><label>ØªØ§Ø±ÛŒØ® Ø§Ù†ØªØ´Ø§Ø±</label><input type="datetime-local" name="published_at" value="<?= htmlspecialchars($_POST['published_at'] ?? date('Y-m-d\TH:i')) ?>"></div>
-                <div class="field" style="grid-column: 1 / -1;"><label>Ù…ØªÙ† Ø®Ø¨Ø±</label><textarea name="content" rows="8"><?= htmlspecialchars($_POST['content'] ?? '') ?></textarea></div>
+                <div class="field"><label>عنوان خبر *</label><input type="text" name="title" value="<?= htmlspecialchars($_POST['title'] ?? '') ?>" required></div>
+                <div class="field"><label>تاریخ انتشار</label><input type="datetime-local" name="published_at" value="<?= htmlspecialchars($_POST['published_at'] ?? date('Y-m-d\TH:i')) ?>"></div>
+                <div class="field" style="grid-column: 1 / -1;"><label>متن خبر</label><textarea name="content" rows="8"><?= htmlspecialchars($_POST['content'] ?? '') ?></textarea></div>
             </div>
-            <button type="submit" class="primary" style="margin-top:15px;"><i class="fa-solid fa-floppy-disk"></i> Ø«Ø¨Øª Ø®Ø¨Ø±</button>
+            <button type="submit" class="primary" style="margin-top:15px;"><i class="fa-solid fa-floppy-disk"></i> ثبت خبر</button>
         </form>
-        <a href="news.php" class="back-link"><i class="fa-solid fa-arrow-right"></i> Ø¨Ø±Ú¯Ø´Øª Ø¨Ù‡ Ù„ÛŒØ³Øª Ø§Ø®Ø¨Ø§Ø±</a>
+        <a href="news.php" class="back-link"><i class="fa-solid fa-arrow-right"></i> برگشت به لیست اخبار</a>
     </div>
 </main>
 </body>
 </html>
-

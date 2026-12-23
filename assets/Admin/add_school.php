@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim($_POST['email'] ?? '');
 
     if ($name === '') {
-        $error = 'Ù†Ø§Ù… Ù…Ø¯Ø±Ø³Ù‡ Ø§Ø¬Ø¨Ø§Ø±ÛŒ Ø§Ø³Øª.';
+        $error = 'نام مدرسه اجباری است.';
     } else {
         try {
             $sql = "INSERT INTO schools (name, address, phone, email) VALUES (:name, :address, :phone, :email)";
@@ -22,10 +22,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':phone'   => $phone ?: null,
                 ':email'   => $email ?: null,
             ]);
-            $message = 'Ù…Ø¯Ø±Ø³Ù‡ Ø¨Ø§ Ù…ÙˆÙÙ‚ÛŒØª Ø§Ø¶Ø§ÙÙ‡ Ø´Ø¯.';
+            $message = 'مدرسه با موفقیت اضافه شد.';
             $_POST = [];
         } catch (PDOException $e) {
-            $error = 'Ø®Ø·Ø§ Ø¯Ø± Ø«Ø¨Øª: ' . $e->getMessage();
+            $error = 'خطا در ثبت: ' . $e->getMessage();
         }
     }
 }
@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ø§ÙØ²ÙˆØ¯Ù† Ù…Ø¯Ø±Ø³Ù‡ | Ù†ÛŒÚ©Ø§Ù† Ú©Ø§ÙˆÙ‡</title>
+    <title>افزودن مدرسه | نیکان کاوه</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 
@@ -318,35 +318,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <header class="head">
         <div class="brand">
-            <div class="logo">â˜º</div>
-            <div class="brandname">Ù‡Ù†Ø±Ø³ØªØ§Ù† Ù†ÛŒÚ©Ø§Ù† Ú©Ø§ÙˆÙ‡ Ø¨Ù†Ø§Ø¨<small>Ø³Ø§Ù…Ø§Ù†Ù‡ Ù…Ø¯ÛŒØ±ÛŒØª</small></div>
+            <div class="logo">☺</div>
+            <div class="brandname">هنرستان نیکان کاوه بناب<small>سامانه مدیریت</small></div>
         </div>
         <div class="profile">
-            <div class="avatar">ðŸ‘¤</div>
-            <span><?= htmlspecialchars($_SESSION['user_name'] ?? 'Ù…Ø¯ÛŒØ±') ?><br><small>Ù…Ø¯ÛŒØ± Ø³ÛŒØ³ØªÙ…</small></span>
+            <div class="avatar">👤</div>
+            <span><?= htmlspecialchars($_SESSION['user_name'] ?? 'مدیر') ?><br><small>مدیر سیستم</small></span>
         </div>
     </header>
 
     <aside class="sidebar">
-        <div class="sidetitle">ØµÙØ­Ø§Øª Ø§ØµÙ„ÛŒ</div>
-        <a href="panel.php" class="link"><span class="text">Ø¯Ø§Ø´Ø¨ÙˆØ±Ø¯</span></a>
+        <div class="sidetitle">صفحات اصلی</div>
+        <a href="panel.php" class="link"><span class="text">داشبورد</span></a>
 
-        <div class="sidetitle">Ù…Ø¯ÛŒØ±ÛŒØª</div>
-        <a href="users.php" class="link"><span class="text">Ù…Ø¯ÛŒØ±ÛŒØª Ú©Ø§Ø±Ø¨Ø±Ø§Ù†</span></a>
-        <a href="schools.php" class="link active"><span class="text">Ù…Ø¯Ø§Ø±Ø³</span></a>
-        <a href="roles.php" class="link"><span class="text">Ù†Ù‚Ø´â€ŒÙ‡Ø§</span></a>
+        <div class="sidetitle">مدیریت</div>
+        <a href="users.php" class="link"><span class="text">مدیریت کاربران</span></a>
+        <a href="schools.php" class="link active"><span class="text">مدارس</span></a>
+        <a href="roles.php" class="link"><span class="text">نقش‌ها</span></a>
 
-        <a href="../../logout.php" class="link" style="margin-top: 20px; color: #ffb3b3;"><span class="text">Ø®Ø±ÙˆØ¬ Ø§Ø² Ø­Ø³Ø§Ø¨</span></a>
+        <a href="../../logout.php" class="link" style="margin-top: 20px; color: #ffb3b3;"><span class="text">خروج از حساب</span></a>
     </aside>
 
     <main class="main">
 
         <div class="pagehead">
             <div>
-                <h1>Ø§ÙØ²ÙˆØ¯Ù† Ù…Ø¯Ø±Ø³Ù‡ Ø¬Ø¯ÛŒØ¯</h1>
-                <p>Ø«Ø¨Øª Ù…Ø¯Ø±Ø³Ù‡ Ø¬Ø¯ÛŒØ¯ Ø¯Ø± Ø³Ø§Ù…Ø§Ù†Ù‡.</p>
+                <h1>افزودن مدرسه جدید</h1>
+                <p>ثبت مدرسه جدید در سامانه.</p>
             </div>
-            <a href="schools.php" class="small" style="text-decoration:none; display:inline-block; padding:8px 12px; background:#f4eeee; color:var(--main); border-radius:5px;">â† Ø¨Ø§Ø²Ú¯Ø´Øª</a>
+            <a href="schools.php" class="small" style="text-decoration:none; display:inline-block; padding:8px 12px; background:#f4eeee; color:var(--main); border-radius:5px;">← بازگشت</a>
         </div>
 
         <div class="panel">
@@ -360,26 +360,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <form method="post" action="">
                 <div class="formgrid">
                     <div class="field">
-                        <label>Ù†Ø§Ù… Ù…Ø¯Ø±Ø³Ù‡ *</label>
+                        <label>نام مدرسه *</label>
                         <input type="text" name="name" value="<?= htmlspecialchars($_POST['name'] ?? '') ?>" required>
                     </div>
                     <div class="field">
-                        <label>Ø¢Ø¯Ø±Ø³</label>
+                        <label>آدرس</label>
                         <input type="text" name="address" value="<?= htmlspecialchars($_POST['address'] ?? '') ?>">
                     </div>
                     <div class="field">
-                        <label>ØªÙ„ÙÙ†</label>
+                        <label>تلفن</label>
                         <input type="text" name="phone" value="<?= htmlspecialchars($_POST['phone'] ?? '') ?>">
                     </div>
                     <div class="field">
-                        <label>Ø§ÛŒÙ…ÛŒÙ„</label>
+                        <label>ایمیل</label>
                         <input type="email" name="email" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>">
                     </div>
                 </div>
-                <button type="submit" class="primary" style="margin-top:15px;">Ø«Ø¨Øª Ù…Ø¯Ø±Ø³Ù‡</button>
+                <button type="submit" class="primary" style="margin-top:15px;">ثبت مدرسه</button>
             </form>
 
-            <a href="schools.php" class="back-link">â† Ø¨Ø±Ú¯Ø´Øª Ø¨Ù‡ Ù„ÛŒØ³Øª Ù…Ø¯Ø§Ø±Ø³</a>
+            <a href="schools.php" class="back-link">← برگشت به لیست مدارس</a>
         </div>
 
     </main>

@@ -4,10 +4,10 @@ require_once 'auth.php';
 $message = '';
 $error = '';
 
-// Ú¯Ø±ÙØªÙ† Ù„ÛŒØ³Øª Ø¯Ø§Ù†Ø´â€ŒØ¢Ù…ÙˆØ²Ø§Ù†
+// گرفتن لیست دانش‌آموزان
 $students = $conn->query("SELECT id, name FROM students ORDER BY name")->fetchAll(PDO::FETCH_ASSOC);
 
-// Ú¯Ø±ÙØªÙ† Ù„ÛŒØ³Øª Ø¢Ø²Ù…ÙˆÙ†â€ŒÙ‡Ø§ (assessments) Ø¨Ø§ Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ø¯Ø±Ø³ Ùˆ Ù…Ø¹Ù„Ù…
+// گرفتن لیست آزمون‌ها (assessments) با اطلاعات درس و معلم
 $assessments = $conn->query("SELECT a.id, a.title, a.max_score, sub.name AS subject_name, ta.teacher_id
                              FROM assessments a
                              LEFT JOIN teacher_assignments ta ON a.teaching_assignment_id = ta.id
@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $teacher_id = $_POST['teacher_id'] ?? '';
 
     if ($student_id === '' || $assessment_id === '' || $score === '') {
-        $error = 'Ù„Ø·ÙØ§Ù‹ Ù‡Ù…Ù‡ ÙÛŒÙ„Ø¯Ù‡Ø§ÛŒ Ø§Ø¬Ø¨Ø§Ø±ÛŒ Ø±Ø§ Ù¾Ø± Ú©Ù†ÛŒØ¯.';
+        $error = 'لطفاً همه فیلدهای اجباری را پر کنید.';
     } else {
         try {
             $stmt = $conn->prepare("INSERT INTO grades (student_id, assessment_id, teacher_id, score) 
@@ -32,13 +32,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':teacher_id' => $teacher_id ?: 1,
                 ':score' => $score,
             ]);
-            $message = 'Ù†Ù…Ø±Ù‡ Ø¨Ø§ Ù…ÙˆÙÙ‚ÛŒØª Ø«Ø¨Øª Ø´Ø¯.';
+            $message = 'نمره با موفقیت ثبت شد.';
             $_POST = [];
         } catch (PDOException $e) {
             if ($e->getCode() == 23000) {
-                $error = 'Ø§ÛŒÙ† Ù†Ù…Ø±Ù‡ Ù‚Ø¨Ù„Ø§Ù‹ Ø¨Ø±Ø§ÛŒ Ø§ÛŒÙ† Ø¯Ø§Ù†Ø´â€ŒØ¢Ù…ÙˆØ² Ùˆ Ø¢Ø²Ù…ÙˆÙ† Ø«Ø¨Øª Ø´Ø¯Ù‡ Ø§Ø³Øª.';
+                $error = 'این نمره قبلاً برای این دانش‌آموز و آزمون ثبت شده است.';
             } else {
-                $error = 'Ø®Ø·Ø§ Ø¯Ø± Ø«Ø¨Øª: ' . $e->getMessage();
+                $error = 'خطا در ثبت: ' . $e->getMessage();
             }
         }
     }
@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ø«Ø¨Øª Ù†Ù…Ø±Ù‡ | Ù‡Ù†Ø±Ø³ØªØ§Ù† Ù†ÛŒÚ©Ø§Ù† Ú©Ø§ÙˆÙ‡</title>
+    <title>ثبت نمره | هنرستان نیکان کاوه</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
@@ -70,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .group { margin-bottom: 4px; }
         .group summary { list-style: none; }
         .group summary::-webkit-details-marker { display: none; }
-        .group summary::after { content: "â€¹"; margin-right: auto; font-size: 17px; }
+        .group summary::after { content: "‹"; margin-right: auto; font-size: 17px; }
         .group[open] summary::after { transform: rotate(-90deg); }
         .submenu { padding-right: 17px; margin: 3px 0 7px; }
         .submenu .link { font-size: 11px; padding: 9px 12px; color: #e4d6d8; border-right: 2px solid #a78389; border-radius: 0 5px 5px 0; }
@@ -103,34 +103,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
 
 <header class="head">
-    <div class="brand"><div class="logo"><i class="fa-solid fa-graduation-cap"></i></div><div class="brandname">Ù‡Ù†Ø±Ø³ØªØ§Ù† Ù†ÛŒÚ©Ø§Ù† Ú©Ø§ÙˆÙ‡ Ø¨Ù†Ø§Ø¨<small>Ø³Ø§Ù…Ø§Ù†Ù‡ Ù…Ø¯ÛŒØ±ÛŒØª Ø¢Ù…ÙˆØ²Ø´ÛŒ</small></div></div>
-    <div class="profile"><div class="avatar"><i class="fa-solid fa-user"></i></div><span><?= htmlspecialchars($_SESSION['user_name'] ?? 'Ù…Ø¯ÛŒØ±') ?><br><small>Ù…Ø¯ÛŒØ± Ú©Ù„</small></span></div>
+    <div class="brand"><div class="logo"><i class="fa-solid fa-graduation-cap"></i></div><div class="brandname">هنرستان نیکان کاوه بناب<small>سامانه مدیریت آموزشی</small></div></div>
+    <div class="profile"><div class="avatar"><i class="fa-solid fa-user"></i></div><span><?= htmlspecialchars($_SESSION['user_name'] ?? 'مدیر') ?><br><small>مدیر کل</small></span></div>
 </header>
 
 <aside class="sidebar">
-    <div class="sidetitle">ØµÙØ­Ø§Øª Ø§ØµÙ„ÛŒ</div>
-    <a href="panel.php" class="link"><i class="fa-solid fa-house"></i><span class="text">Ø¯Ø§Ø´Ø¨ÙˆØ±Ø¯</span></a>
+    <div class="sidetitle">صفحات اصلی</div>
+    <a href="panel.php" class="link"><i class="fa-solid fa-house"></i><span class="text">داشبورد</span></a>
     <div class="divider"></div>
-    <div class="sidetitle">Ù…Ø¯ÛŒØ±ÛŒØª Ø¢Ù…ÙˆØ²Ø´ÛŒ</div>
+    <div class="sidetitle">مدیریت آموزشی</div>
     <details class="group" open>
-        <summary><i class="fa-solid fa-graduation-cap"></i>Ù…Ø¯ÛŒØ±ÛŒØª Ø¢Ù…ÙˆØ²Ø´ÛŒ</summary>
+        <summary><i class="fa-solid fa-graduation-cap"></i>مدیریت آموزشی</summary>
         <div class="submenu">
-            <a href="students.php" class="link"><i class="fa-solid fa-user-graduate"></i> Ø¯Ø§Ù†Ø´â€ŒØ¢Ù…ÙˆØ²Ø§Ù†</a>
-            <a href="teachers.php" class="link"><i class="fa-solid fa-chalkboard-user"></i> Ù…Ø¹Ù„Ù…Ø§Ù†</a>
-            <a href="classes.php" class="link"><i class="fa-solid fa-school"></i> Ú©Ù„Ø§Ø³â€ŒÙ‡Ø§</a>
-            <a href="subjects.php" class="link"><i class="fa-solid fa-book"></i> Ø¯Ø±ÙˆØ³</a>
-            <a href="grades.php" class="link active"><i class="fa-solid fa-star"></i> Ù†Ù…Ø±Ø§Øª</a>
-            <a href="years.php" class="link"><i class="fa-solid fa-calendar-days"></i> Ø³Ø§Ù„ ØªØ­ØµÛŒÙ„ÛŒ</a>
+            <a href="students.php" class="link"><i class="fa-solid fa-user-graduate"></i> دانش‌آموزان</a>
+            <a href="teachers.php" class="link"><i class="fa-solid fa-chalkboard-user"></i> معلمان</a>
+            <a href="classes.php" class="link"><i class="fa-solid fa-school"></i> کلاس‌ها</a>
+            <a href="subjects.php" class="link"><i class="fa-solid fa-book"></i> دروس</a>
+            <a href="grades.php" class="link active"><i class="fa-solid fa-star"></i> نمرات</a>
+            <a href="years.php" class="link"><i class="fa-solid fa-calendar-days"></i> سال تحصیلی</a>
         </div>
     </details>
     <div class="divider"></div>
-    <a href="../../logout.php" class="link" style="color: #ffb3b3;"><i class="fa-solid fa-right-from-bracket"></i><span class="text">Ø®Ø±ÙˆØ¬</span></a>
+    <a href="../../logout.php" class="link" style="color: #ffb3b3;"><i class="fa-solid fa-right-from-bracket"></i><span class="text">خروج</span></a>
 </aside>
 
 <main class="main">
     <div class="pagehead">
-        <div><h1><i class="fa-solid fa-plus"></i> Ø«Ø¨Øª Ù†Ù…Ø±Ù‡ Ø¬Ø¯ÛŒØ¯</h1><p>Ø«Ø¨Øª Ù†Ù…Ø±Ù‡ Ø¨Ø±Ø§ÛŒ Ø¯Ø§Ù†Ø´â€ŒØ¢Ù…ÙˆØ².</p></div>
-        <a href="grades.php" style="text-decoration:none; padding:8px 12px; background:#f4eeee; color:var(--main); border-radius:5px;"><i class="fa-solid fa-arrow-right"></i> Ø¨Ø§Ø²Ú¯Ø´Øª</a>
+        <div><h1><i class="fa-solid fa-plus"></i> ثبت نمره جدید</h1><p>ثبت نمره برای دانش‌آموز.</p></div>
+        <a href="grades.php" style="text-decoration:none; padding:8px 12px; background:#f4eeee; color:var(--main); border-radius:5px;"><i class="fa-solid fa-arrow-right"></i> بازگشت</a>
     </div>
 
     <div class="panel">
@@ -139,30 +139,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <form method="post" action="">
             <div class="formgrid">
-                <div class="field"><label>Ø¯Ø§Ù†Ø´â€ŒØ¢Ù…ÙˆØ² *</label>
+                <div class="field"><label>دانش‌آموز *</label>
                     <select name="student_id" required>
-                        <option value="">â€” Ø§Ù†ØªØ®Ø§Ø¨ Ø¯Ø§Ù†Ø´â€ŒØ¢Ù…ÙˆØ² â€”</option>
+                        <option value="">— انتخاب دانش‌آموز —</option>
                         <?php foreach ($students as $s): ?>
                             <option value="<?= $s['id'] ?>" <?= ($_POST['student_id'] ?? '') == $s['id'] ? 'selected' : '' ?>><?= htmlspecialchars($s['name']) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
-                <div class="field"><label>Ø¢Ø²Ù…ÙˆÙ† *</label>
+                <div class="field"><label>آزمون *</label>
                     <select name="assessment_id" required>
-                        <option value="">â€” Ø§Ù†ØªØ®Ø§Ø¨ Ø¢Ø²Ù…ÙˆÙ† â€”</option>
+                        <option value="">— انتخاب آزمون —</option>
                         <?php foreach ($assessments as $a): ?>
                             <option value="<?= $a['id'] ?>" <?= ($_POST['assessment_id'] ?? '') == $a['id'] ? 'selected' : '' ?>>
-                                <?= htmlspecialchars($a['subject_name'] ?? '-') ?> - <?= htmlspecialchars($a['title']) ?> (Ø§Ø² <?= $a['max_score'] ?>)
+                                <?= htmlspecialchars($a['subject_name'] ?? '-') ?> - <?= htmlspecialchars($a['title']) ?> (از <?= $a['max_score'] ?>)
                             </option>
                         <?php endforeach; ?>
                     </select>
                 </div>
-                <div class="field"><label>Ù†Ù…Ø±Ù‡ *</label><input type="number" step="0.01" name="score" value="<?= htmlspecialchars($_POST['score'] ?? '') ?>" required></div>
-                <div class="field"><label>Ù…Ø¹Ù„Ù… (ID)</label><input type="number" name="teacher_id" value="<?= htmlspecialchars($_POST['teacher_id'] ?? '1') ?>" placeholder="ID Ù…Ø¹Ù„Ù…"></div>
+                <div class="field"><label>نمره *</label><input type="number" step="0.01" name="score" value="<?= htmlspecialchars($_POST['score'] ?? '') ?>" required></div>
+                <div class="field"><label>معلم (ID)</label><input type="number" name="teacher_id" value="<?= htmlspecialchars($_POST['teacher_id'] ?? '1') ?>" placeholder="ID معلم"></div>
             </div>
-            <button type="submit" class="primary" style="margin-top:15px;"><i class="fa-solid fa-floppy-disk"></i> Ø«Ø¨Øª Ù†Ù…Ø±Ù‡</button>
+            <button type="submit" class="primary" style="margin-top:15px;"><i class="fa-solid fa-floppy-disk"></i> ثبت نمره</button>
         </form>
-        <a href="grades.php" class="back-link"><i class="fa-solid fa-arrow-right"></i> Ø¨Ø±Ú¯Ø´Øª Ø¨Ù‡ Ù„ÛŒØ³Øª Ù†Ù…Ø±Ø§Øª</a>
+        <a href="grades.php" class="back-link"><i class="fa-solid fa-arrow-right"></i> برگشت به لیست نمرات</a>
     </div>
 </main>
 </body>
